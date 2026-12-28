@@ -50,16 +50,16 @@
       "servesCuisine": "Dominican",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "San Isidro, El Bonito",
+        "streetAddress": "Calle 4ta El Bonito, detrás del play, al lado del colmado La Gata",
+        "addressLocality": "San Isidro, Santo Domingo Este",
+        "postalCode": "11513",
         "addressCountry": "DO"
       },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "120"
-      },
+      "telephone": "+1-849-847-3780",
+      "priceRange": "RD$",
+      "openingHoursSpecification": {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00"},
       "menu": "https://stiwall.github.io/elcompa_chicharron/",
-      "hasMap": "https://www.google.com/maps/search/El+Compa+Chicharrones+San+Isidro",
+      "hasMap": "https://www.google.com/maps?cid=10787695509168162863",
       "sameAs": [
         "https://www.instagram.com/elcompa_chicharronrd"
       ]
@@ -833,7 +833,7 @@
 <header>
     <div class="header-inner">
         <div class="logo-wrap">
-            <img src="icons/icon-192.png?v=1" alt="Logo El Compa">
+            <img loading="lazy" src="icons/icon-192.png?v=1" alt="Logo El Compa">
         </div>
         <div class="header-text">
             <h1>EL COMPA CHICHARRONES</h1>
@@ -893,11 +893,11 @@
         <!-- Rating summary -->
         <div class="rating-bar fu fu3">
             <div>
-                <div class="rating-big">4.9<span>/5</span></div>
+                <div class="rating-big">Dom<span> 12 PM</span></div>
             </div>
             <div>
                 <div class="rating-stars">★★★★★</div>
-                <div class="rating-count">Basado en 120+ pedidos felices 😄</div>
+                <div class="rating-count">El Bonito, San Isidro</div>
             </div>
         </div>
 
@@ -909,7 +909,7 @@
 
         <div class="feat-card fu fu4" onclick="goTo('menu')">
             <span class="badge-top">⭐ #1</span>
-            <img class="feat-card-img sk"
+            <img loading="lazy" class="feat-card-img sk"
                  src="chicharron_cerdo2.jpeg"
                  alt="Chicharrón"
                  onload="this.classList.remove('sk')"
@@ -930,7 +930,7 @@
         </div>
 
         <div class="feat-card fu fu5" onclick="goTo('menu')">
-            <img class="feat-card-img sk"
+            <img loading="lazy" class="feat-card-img sk"
                  src="costillitas.jpg" alt="Costillitas"
                  onload="this.classList.remove('sk')"
                  onerror="this.src='https://placehold.co/130x130/c1121f/fff?text=🍖'; this.classList.remove('sk')">
@@ -978,7 +978,7 @@
             <!-- Chicharrón -->
             <div class="feat-card" data-cat="principales">
                 <span class="badge-top">⭐ Top</span>
-                <img class="feat-card-img sk"
+                <img loading="lazy" class="feat-card-img sk"
                      src="chicharron_cerdo2.jpeg" alt="Chicharrón"
                      onload="this.classList.remove('sk')"
                      onerror="this.src='https://placehold.co/130x130/e63946/fff?text=🐷'; this.classList.remove('sk')">
@@ -1002,7 +1002,7 @@
                 <div class="vid-card-media">
                     <div class="vid-badge"><i class="fas fa-video"></i> Video en vivo</div>
                     <div class="vid-facade" onclick="playVid(this,'t401t6m-BbU')">
-                        <img src="https://img.youtube.com/vi/t401t6m-BbU/maxresdefault.jpg" alt="Costillitas" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='https://img.youtube.com/vi/t401t6m-BbU/hqdefault.jpg'">
+                        <img loading="lazy" src="https://img.youtube.com/vi/t401t6m-BbU/maxresdefault.jpg" alt="Costillitas" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='https://img.youtube.com/vi/t401t6m-BbU/hqdefault.jpg'">
                         <div class="play-btn-sm"><i class="fas fa-play"></i></div>
                         <div class="vid-badge-overlay"><i class="fas fa-video"></i> Video</div>
                     </div>
@@ -1027,7 +1027,7 @@
                 <div class="vid-card-media">
                     <div class="vid-badge"><i class="fas fa-video"></i> Video en vivo</div>
                     <div class="vid-facade" onclick="playVid(this,'mOZNIwGy9UQ')">
-                        <img src="https://img.youtube.com/vi/mOZNIwGy9UQ/maxresdefault.jpg" alt="Pancetas" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='https://img.youtube.com/vi/mOZNIwGy9UQ/hqdefault.jpg'">
+                        <img loading="lazy" src="https://img.youtube.com/vi/mOZNIwGy9UQ/maxresdefault.jpg" alt="Pancetas" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='https://img.youtube.com/vi/mOZNIwGy9UQ/hqdefault.jpg'">
                         <div class="play-btn-sm"><i class="fas fa-play"></i></div>
                         <div class="vid-badge-overlay"><i class="fas fa-video"></i> Video</div>
                     </div>
@@ -1049,7 +1049,7 @@
 
             <!-- Arroz Beicón -->
             <div class="feat-card" data-cat="principales">
-                <img class="feat-card-img sk"
+                <img loading="lazy" class="feat-card-img sk"
                      src="arroz_beicon_new.jpg"
                      alt="Arroz Beicón"
                      onload="this.classList.remove('sk')"
@@ -1077,7 +1077,7 @@
 
             <div class="feat-card" data-cat="encargo">
                 <span class="badge-order"><i class="fas fa-calendar-alt"></i> Encargo</span>
-                <img class="feat-card-img sk"
+                <img loading="lazy" class="feat-card-img sk"
                      src="pierna_cerdo.jpg" alt="Pierna de Cerdo"
                      onload="this.classList.remove('sk')"
                      onerror="this.src='https://placehold.co/130x130/c1121f/fff?text=🍗'; this.classList.remove('sk')">
@@ -1103,7 +1103,7 @@
 
             <div class="side-scroll" style="padding-bottom:16px;">
                 <div class="side-item" data-cat="guarniciones">
-                    <img src="https://mojo.generalmills.com/api/public/content/hcIw3ZXl0kG9nd7NgKFZCA_gmi_hi_res_jpeg.jpeg?v=a0177c38&t=16e3ce250f244648bef28c5949fb99ff"
+                    <img loading="lazy" src="https://mojo.generalmills.com/api/public/content/hcIw3ZXl0kG9nd7NgKFZCA_gmi_hi_res_jpeg.jpeg?v=a0177c38&t=16e3ce250f244648bef28c5949fb99ff"
                          class="sk" alt="Tostones" loading="lazy"
                          onload="this.classList.remove('sk')"
                          onerror="this.src='https://placehold.co/110x80/ffb703/fff?text=Tostones'; this.classList.remove('sk')">
@@ -1141,19 +1141,19 @@
 
         <div class="gallery-grid">
             <div class="g-item" onclick="openLb(this)">
-                <img src="IMG20260222WA0019.jpg" alt="Chicharrón y costillas">
+                <img loading="lazy" src="IMG20260222WA0019.jpg" alt="Chicharrón y costillas">
             </div>
             <div class="g-item" onclick="openLb(this)">
-                <img src="IMG20260222WA0021.jpg" alt="Pierna de cerdo entera">
+                <img loading="lazy" src="IMG20260222WA0021.jpg" alt="Pierna de cerdo entera">
             </div>
             <div class="g-item" onclick="openLb(this)">
-                <img src="IMG20260222WA0018.jpg" alt="Costillitas de cerdo">
+                <img loading="lazy" src="IMG20260222WA0018.jpg" alt="Costillitas de cerdo">
             </div>
             <div class="g-item" onclick="openLb(this)">
-                <img src="pierna_cerdo.jpg" alt="Surtido El Compa">
+                <img loading="lazy" src="pierna_cerdo.jpg" alt="Surtido El Compa">
             </div>
             <div class="g-item" onclick="openLb(this)">
-                <img src="chicharron.jpg" alt="El Compa Chicharrones">
+                <img loading="lazy" src="chicharron.jpg" alt="El Compa Chicharrones">
             </div>
         </div>
     </section>
@@ -1163,11 +1163,11 @@
 
         <div class="rating-bar" style="margin-top:16px;">
             <div>
-                <div class="rating-big">4.9<span>/5</span></div>
+                <div class="rating-big">Dom<span> 12 PM</span></div>
             </div>
             <div>
                 <div class="rating-stars">★★★★★</div>
-                <div class="rating-count">120+ clientes satisfechos</div>
+                <div class="rating-count">Calle 4ta El Bonito, San Isidro</div>
             </div>
         </div>
 
@@ -1264,7 +1264,7 @@
 <!-- Lightbox -->
 <div id="lightbox">
     <button id="lightbox-close" onclick="closeLb()"><i class="fas fa-times"></i></button>
-    <img id="lb-img" src="" alt="">
+    <img loading="lazy" id="lb-img" src="" alt="">
 </div>
 
 <script>
@@ -1346,6 +1346,8 @@
     });
 </script>
 
+<section style="padding:32px 20px;text-align:center"><h2>Combos familiares</h2><p>Domingos desde las 12:00 PM en El Bonito, San Isidro. Pide tu combo familiar por WhatsApp.</p><a href="https://wa.me/18498473780?text=Quiero%20un%20combo%20familiar">Pedir combo</a></section>
+<div style="position:fixed;bottom:16px;left:16px;right:16px;display:flex;gap:10px;z-index:999"><a style="flex:1;text-align:center;background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:700;text-decoration:none" href="https://wa.me/18498473780?text=Hola!%20Quiero%20hacer%20un%20pedido">WhatsApp</a><a style="flex:1;text-align:center;background:#FF8C00;color:#fff;padding:14px;border-radius:12px;font-weight:700;text-decoration:none" href="https://www.google.com/maps?cid=10787695509168162863">Cómo llegar</a></div>
 </body>
 </html>
 
