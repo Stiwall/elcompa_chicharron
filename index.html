@@ -28,12 +28,17 @@
 <link rel="preload" href="fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BDX5236PXY"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-BDX5236PXY');
+  // Se descarga al final para no competir con las fotos
+  addEventListener('load', () => {
+    const g = document.createElement('script');
+    g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-BDX5236PXY';
+    document.head.append(g);
+  });
 </script>
 
 <script type="application/ld+json">
@@ -47,7 +52,8 @@
   "logo": "https://stiwall.github.io/elcompa_chicharron/icons/icon-512.png",
   "image": [
     "https://stiwall.github.io/elcompa_chicharron/img/compartir.jpg",
-    "https://stiwall.github.io/elcompa_chicharron/img/surtido.webp"
+    "https://stiwall.github.io/elcompa_chicharron/img/surtido.webp",
+    "https://stiwall.github.io/elcompa_chicharron/img/costillitas-caja.webp"
   ],
   "servesCuisine": "Dominicana",
   "address": {
@@ -113,6 +119,7 @@ body {
   background: var(--quemado); color: var(--crema);
   -webkit-tap-highlight-color: transparent;
 }
+[hidden] { display: none !important; }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; }
 ul { list-style: none; }
@@ -170,7 +177,7 @@ h1 span { color: var(--fuego); display: block; }
 .plato-texto { padding: 18px 16px 16px; }
 .plato-texto h3 { font-size: 36px; }
 .plato p { color: var(--beige); margin-top: 6px; }
-.pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
 .libra .cifra { font-size: 50px; }
 .otros { display: grid; gap: 12px; margin-top: 16px; }
 .otros .plato { display: grid; grid-template-columns: 112px 1fr; }
@@ -180,25 +187,41 @@ h1 span { color: var(--fuego); display: block; }
 .otros p { font-size: 15px; line-height: 1.4; }
 .otros .pie { margin-top: auto; padding-top: 12px; }
 .otros .cifra { font-size: 30px; }
-.otros .btn { min-height: 44px; padding: 8px 14px; font-size: 15px; }
-.guarn { margin-top: 28px; }
-.guarn ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-top: 10px; }
-.guarn li { padding: 11px 0; border-bottom: 1px solid var(--borde); font-weight: 600; }
+.otros .btn, .guarn .btn { min-height: 44px; padding: 8px 14px; font-size: 15px; }
+.guarn { margin-top: 16px; }
+.guarn > img { width: 100%; height: 190px; object-fit: cover; }
+.guarn h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.guarn .cifra { font-size: 30px; }
+.guarn ul { margin-top: 8px; }
+.guarn li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 61px; border-top: 1px solid var(--borde); font-weight: 600; }
+
+/* Cantidad: aparece en lugar del botón al agregar un plato */
+.cantidad { display: flex; align-items: center; margin-left: auto; border-radius: 12px; background: var(--fuego); color: var(--quemado); }
+.cantidad button { width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: inherit; font: 700 24px/1 'Inter', sans-serif; cursor: pointer; touch-action: manipulation; }
+.cantidad button:active { transform: scale(.9); }
+.cantidad output { min-width: 40px; text-align: center; font-weight: 700; }
+.combo .cantidad { background: var(--quemado); color: var(--crema); }
+.combo .cantidad :focus-visible { outline-color: var(--crema); outline-offset: -4px; }
+.elige { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: 12px; font-weight: 700; font-size: 15px; }
+.elige select { flex: 1; min-height: 48px; padding: 0 12px; border: 2px solid var(--quemado); border-radius: 12px; background: var(--crema); color: var(--quemado); font: 600 16px 'Inter', sans-serif; }
 
 /* Combos */
 #combos { margin-top: 56px; background: var(--fuego); color: var(--quemado); padding: 44px 0 48px; }
 #combos .intro { color: #2b1200; font-weight: 500; }
 #combos :focus-visible { outline-color: var(--quemado); }
+.combo-foto { width: 100%; height: 230px; object-fit: cover; object-position: 50% 62%; border-radius: var(--radio); margin-top: 20px; }
 .combos { margin-top: 20px; }
 .combo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 18px 0; border-top: 2px solid var(--quemado); }
 .combo h3 { font-size: 26px; }
 .combo .cifra { color: inherit; font-size: 52px; }
 .combo p { font-weight: 600; font-size: 15px; }
-.combo .btn { grid-column: 2; grid-row: 1 / span 3; }
+.combo .btn, .combo .cantidad { grid-column: 2; grid-row: 1 / span 3; }
 
 /* Fotos y videos */
 .fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
 .fotos a, .fotos video { display: block; aspect-ratio: 3/4; width: 100%; border-radius: var(--radio); overflow: hidden; background: var(--brasa); }
+.fotos figure:first-child { grid-column: 1 / -1; }
+.fotos figure:first-child a { aspect-ratio: 4/3; }
 .fotos img { width: 100%; height: 100%; }
 .fotos img, .fotos video { object-fit: cover; }
 .fotos figcaption { font-size: 14px; color: var(--beige); padding: 6px 2px 8px; }
@@ -207,10 +230,12 @@ dialog::backdrop { background: rgba(8,2,0,.94); }
 dialog img { max-width: 94vw; max-height: 82vh; border-radius: var(--radio); }
 dialog button { display: block; margin: 0 0 10px auto; min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--crema); color: var(--quemado); font: 700 16px 'Inter', sans-serif; cursor: pointer; }
 
-/* Reseñas: capturas reales de WhatsApp */
-.resenas { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px; margin-top: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--lado); padding: 0 var(--lado) 12px; scrollbar-color: #7a5234 transparent; }
-.resenas > div { display: grid; gap: 12px; align-content: start; scroll-snap-align: start; }
-.resenas img { width: 100%; height: auto; border-radius: var(--radio); }
+/* Reseñas */
+.resenas { margin-top: 24px; }
+.resenas p { text-wrap: pretty; }
+.resenas .grande { font: 400 clamp(38px, 10.5vw, 72px)/1 'Bebas Neue', Impact, sans-serif; color: var(--fuego); }
+.resenas ul { display: grid; gap: 10px; margin-top: 24px; }
+.resenas li { justify-self: start; max-width: 92%; padding: 14px 18px; background: var(--brasa); border-radius: 4px 18px 18px; font-size: 17px; }
 
 /* Ubicación */
 .llegar { display: grid; gap: 24px; margin-top: 24px; }
@@ -222,17 +247,24 @@ dd a { display: inline-block; padding: 9px 0; text-underline-offset: 4px; }
 
 footer { margin-top: 56px; border-top: 1px solid var(--borde); padding: 28px 0 104px; text-align: center; color: var(--beige); font-size: 14px; }
 footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-serif; color: var(--fuego); }
+footer p { margin-top: 6px; }
+footer a { display: inline-block; padding: 12px 4px; }
 
 /* Barra fija del teléfono */
 .barra { position: fixed; inset: auto 0 0; z-index: 25; display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; padding: 10px var(--lado) calc(10px + env(safe-area-inset-bottom)); background: var(--quemado); border-top: 1px solid var(--borde); transition: transform .2s ease-out, visibility .2s; }
 .barra.fuera { transform: translateY(100%); visibility: hidden; }
 .barra .btn { padding: 10px 4px; font-size: clamp(14px, 4.1vw, 16px); }
+.resumen { display: none; min-width: 0; line-height: 1.25; }
+.resumen strong { display: block; font: 400 26px/1 'Bebas Neue', Impact, sans-serif; color: var(--fuego); }
+.resumen span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--beige); }
+.con-pedido .barra { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; transform: none; visibility: visible; }
+.con-pedido .resumen { display: block; }
+.con-pedido .barra .naranja { display: none; }
+.con-pedido .barra .btn { padding: 10px 18px; }
 
 @media (min-width: 640px) {
   .acciones { display: flex; }
   .libra { grid-template-columns: 1fr 1fr; }
-  .guarn ul { grid-template-columns: repeat(4, 1fr); }
-  .fotos { grid-template-columns: repeat(3, 1fr); gap: 12px; }
 }
 
 @media (min-width: 900px) {
@@ -245,8 +277,9 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
   nav a { font-size: 15px; }
   header .btn { display: inline-flex; min-height: 44px; }
   section { scroll-margin-top: 84px; }
-  .barra { display: none; }
-  footer { padding-bottom: 32px; }
+  body:not(.con-pedido) .barra { display: none; }
+  .con-pedido .barra { padding-inline: max(32px, calc((100vw - 1120px) / 2 + 32px)); }
+  body:not(.con-pedido) footer { padding-bottom: 32px; }
 
   .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: min(640px, calc(100vh - 68px)); }
   .hero-foto { order: 2; height: auto; clip-path: polygon(100% 0, 100% 100%, 29px 100%, 27px 97.0%, 20px 94.1%, 32px 90.2%, 24px 86.5%, 24px 84.2%, 31px 79.7%, 31px 77.0%, 26px 75.0%, 34px 72.9%, 2px 70.3%, 29px 65.6%, 5px 63.8%, 37px 58.7%, 14px 55.7%, 17px 52.0%, 34px 47.0%, 22px 43.1%, 26px 40.7%, 41px 38.7%, 19px 34.1%, 31px 31.0%, 8px 29.1%, 36px 27.2%, 27px 24.0%, 22px 22.3%, 15px 18.9%, 32px 17.1%, 10px 14.2%, 27px 10.7%, 24px 8.8%, 20px 4.9%, 2px 2.8%, 15px 0%); }
@@ -263,15 +296,25 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
   .otros .plato > img { height: 190px; min-height: 0; }
   .otros .plato-texto { padding: 18px; }
 
-  #combos { margin-top: 88px; padding: 64px 0; }
-  .combos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 32px; }
-  .combo { display: block; padding: 22px 0 0; }
-  .combo h3 { font-size: 32px; }
-  .combo .cifra { font-size: 84px; margin: 6px 0; }
-  .combo .btn { margin-top: 18px; }
+  .guarn { position: relative; margin-top: 20px; padding-left: 33.33%; }
+  .guarn > img { position: absolute; inset: 0 auto 0 0; width: 33.33%; height: 100%; }
+  .guarn ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
 
-  .resenas { max-width: 1120px; margin-inline: auto; grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 16px; overflow: visible; }
-  .resenas > div { gap: 16px; }
+  #combos { margin-top: 88px; padding: 64px 0; }
+  #combos .caja { display: grid; grid-template-columns: 1fr 1.35fr; grid-template-rows: auto auto 1fr; column-gap: 56px; }
+  #combos .caja > * { grid-column: 2; }
+  #combos .combo-foto { grid-column: 1; grid-row: 1 / span 3; height: 100%; max-height: 640px; margin: 0; }
+  .combo h3 { font-size: 30px; }
+  .combo .cifra { font-size: 64px; }
+
+  .fotos { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .fotos figure:first-child { grid-column: span 2; grid-row: span 2; display: flex; flex-direction: column; }
+  .fotos figure:first-child a { flex: 1; aspect-ratio: auto; min-height: 0; }
+  .fotos figure:first-child img { position: absolute; inset: 0; }
+  .fotos figure:first-child a { position: relative; }
+
+  .resenas { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .resenas ul { margin-top: 0; gap: 12px; }
   .llegar { grid-template-columns: 1.3fr 1fr; gap: 48px; }
 }
 
@@ -326,7 +369,7 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
   <section id="menu" class="bloque">
     <div class="caja">
       <h2>Menú</h2>
-      <p class="intro">Toca «Pedir» en lo que quieras y se abre WhatsApp con el mensaje ya escrito.</p>
+      <p class="intro">Agrega lo que quieras y mándalo todo en un solo mensaje de WhatsApp.</p>
 
       <div class="libra">
         <article class="plato">
@@ -336,18 +379,18 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
             <p>Piel crujiente y carne jugosa. El favorito de todos.</p>
             <div class="pie">
               <div class="cifra">RD$600 <small>la libra</small></div>
-              <a class="btn wa" data-item="chicharron" aria-label="Pedir chicharrón de cerdo por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20chicharr%C3%B3n%20de%20cerdo%20%28RD%24600%20la%20libra%29.%20Cantidad%20de%20libras%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+              <a class="btn wa" data-item="chicharron" data-nombre="chicharrón de cerdo" data-precio="600" data-tipo="lb" aria-label="Pedir chicharrón de cerdo por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20chicharr%C3%B3n%20de%20cerdo%20%28RD%24600%20la%20libra%29.%20Cantidad%20de%20libras%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
             </div>
           </div>
         </article>
         <article class="plato">
-          <img src="img/costillitas.webp" width="800" height="533" loading="lazy" alt="Costillitas de cerdo en salsa BBQ">
+          <img src="img/costillitas-caja.webp" width="860" height="1059" loading="lazy" alt="Costillitas de cerdo en salsa BBQ, servidas en su caja">
           <div class="plato-texto">
             <h3>Costillitas de cerdo</h3>
             <p>Sazonadas con la receta secreta de la casa.</p>
             <div class="pie">
               <div class="cifra">RD$600 <small>la libra</small></div>
-              <a class="btn wa" data-item="costillitas" aria-label="Pedir costillitas de cerdo por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20costillitas%20de%20cerdo%20%28RD%24600%20la%20libra%29.%20Cantidad%20de%20libras%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+              <a class="btn wa" data-item="costillitas" data-nombre="costillitas de cerdo" data-precio="600" data-tipo="lb" aria-label="Pedir costillitas de cerdo por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20costillitas%20de%20cerdo%20%28RD%24600%20la%20libra%29.%20Cantidad%20de%20libras%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
             </div>
           </div>
         </article>
@@ -361,7 +404,7 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
             <p>Rellenas de moro dominicano. Por encargo.</p>
             <div class="pie">
               <div class="cifra">RD$280</div>
-              <a class="btn wa" data-item="pancetas" aria-label="Pedir pancetas con moro por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20encargar%20pancetas%20con%20moro%20%28RD%24280%29.%20Cantidad%3A%20">Pedir</a>
+              <a class="btn wa" data-item="pancetas" data-nombre="pancetas con moro" data-precio="280" aria-label="Pedir pancetas con moro por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20encargar%20pancetas%20con%20moro%20%28RD%24280%29.%20Cantidad%3A%20">Pedir</a>
             </div>
           </div>
         </article>
@@ -372,7 +415,7 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
             <p>Un clásico para acompañar la carne.</p>
             <div class="pie">
               <div class="cifra"><small>Desde</small> RD$280</div>
-              <a class="btn wa" data-item="arroz" aria-label="Pedir arroz con beicon por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20arroz%20con%20beicon%20%28desde%20RD%24280%29.%20Cantidad%3A%20">Pedir</a>
+              <a class="btn wa" data-item="arroz" data-nombre="arroz con beicon" data-precio="280" data-tipo="desde" aria-label="Pedir arroz con beicon por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20arroz%20con%20beicon%20%28desde%20RD%24280%29.%20Cantidad%3A%20">Pedir</a>
             </div>
           </div>
         </article>
@@ -389,15 +432,18 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
         </article>
       </div>
 
-      <div class="guarn">
-        <h3>Guarniciones <span class="cifra">RD$100</span></h3>
-        <ul>
-          <li>Tostones</li>
-          <li>Yuca con cebollita</li>
-          <li>Guineítos hervidos</li>
-          <li>Batata frita</li>
-        </ul>
-      </div>
+      <article class="plato guarn">
+        <img src="img/yuca.webp" width="480" height="620" loading="lazy" alt="Yuca con cebollita encurtida en su caja">
+        <div class="plato-texto">
+          <h3>Guarniciones <span class="cifra">RD$100 <small>cada una</small></span></h3>
+          <ul>
+            <li>Tostones <a class="btn linea" data-item="tostones" data-nombre="tostones" data-precio="100" aria-label="Pedir tostones por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20una%20guarnici%C3%B3n%20de%20tostones%20%28RD%24100%29.%20Tambi%C3%A9n%20quiero%3A%20">Pedir</a></li>
+            <li>Yuca con cebollita <a class="btn linea" data-item="yuca" data-nombre="yuca con cebollita" data-precio="100" aria-label="Pedir yuca con cebollita por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20una%20guarnici%C3%B3n%20de%20yuca%20con%20cebollita%20%28RD%24100%29.%20Tambi%C3%A9n%20quiero%3A%20">Pedir</a></li>
+            <li>Guineítos hervidos <a class="btn linea" data-item="guineitos" data-nombre="guineítos hervidos" data-precio="100" aria-label="Pedir guineítos hervidos por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20una%20guarnici%C3%B3n%20de%20guine%C3%ADtos%20hervidos%20%28RD%24100%29.%20Tambi%C3%A9n%20quiero%3A%20">Pedir</a></li>
+            <li>Batata frita <a class="btn linea" data-item="batata" data-nombre="batata frita" data-precio="100" aria-label="Pedir batata frita por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20una%20guarnici%C3%B3n%20de%20batata%20frita%20%28RD%24100%29.%20Tambi%C3%A9n%20quiero%3A%20">Pedir</a></li>
+          </ul>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -405,24 +451,25 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
     <div class="caja">
       <h2>Combos familiares</h2>
       <p class="intro">Chicharrón crujiente, costillas BBQ y longaniza artesanal, con guarnición a elegir: yuca, guineo o batata. Delivery incluido.</p>
+      <img class="combo-foto" src="img/combo.webp" width="576" height="960" loading="lazy" alt="Bandeja con chicharrón, longaniza, limón y guineítos con cebolla">
       <div class="combos">
         <article class="combo">
           <h3>Combo 1</h3>
           <div class="cifra">RD$2,800</div>
           <p>6 a 8 personas</p>
-          <a class="btn negro" data-item="combo-1" aria-label="Pedir el Combo 1 por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20el%20Combo%201%20%286%20a%208%20personas%2C%20RD%242%2C800%20con%20delivery%29.%20Guarnici%C3%B3n%20%28yuca%2C%20guineo%20o%20batata%29%3A%20%0ADirecci%C3%B3n%20de%20entrega%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+          <a class="btn negro" data-item="combo-1" data-nombre="Combo 1 (6 a 8 personas)" data-precio="2800" data-tipo="combo" aria-label="Pedir el Combo 1 por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20el%20Combo%201%20%286%20a%208%20personas%2C%20RD%242%2C800%20con%20delivery%29.%20Guarnici%C3%B3n%20%28yuca%2C%20guineo%20o%20batata%29%3A%20%0ADirecci%C3%B3n%20de%20entrega%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
         </article>
         <article class="combo">
           <h3>Combo 2</h3>
           <div class="cifra">RD$4,000</div>
           <p>10 a 12 personas</p>
-          <a class="btn negro" data-item="combo-2" aria-label="Pedir el Combo 2 por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20el%20Combo%202%20%2810%20a%2012%20personas%2C%20RD%244%2C000%20con%20delivery%29.%20Guarnici%C3%B3n%20%28yuca%2C%20guineo%20o%20batata%29%3A%20%0ADirecci%C3%B3n%20de%20entrega%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+          <a class="btn negro" data-item="combo-2" data-nombre="Combo 2 (10 a 12 personas)" data-precio="4000" data-tipo="combo" aria-label="Pedir el Combo 2 por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20el%20Combo%202%20%2810%20a%2012%20personas%2C%20RD%244%2C000%20con%20delivery%29.%20Guarnici%C3%B3n%20%28yuca%2C%20guineo%20o%20batata%29%3A%20%0ADirecci%C3%B3n%20de%20entrega%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
         </article>
         <article class="combo">
           <h3>Combo 3</h3>
           <div class="cifra">RD$5,200</div>
           <p>15 a 17 personas</p>
-          <a class="btn negro" data-item="combo-3" aria-label="Pedir el Combo 3 por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20el%20Combo%203%20%2815%20a%2017%20personas%2C%20RD%245%2C200%20con%20delivery%29.%20Guarnici%C3%B3n%20%28yuca%2C%20guineo%20o%20batata%29%3A%20%0ADirecci%C3%B3n%20de%20entrega%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+          <a class="btn negro" data-item="combo-3" data-nombre="Combo 3 (15 a 17 personas)" data-precio="5200" data-tipo="combo" aria-label="Pedir el Combo 3 por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20el%20Combo%203%20%2815%20a%2017%20personas%2C%20RD%245%2C200%20con%20delivery%29.%20Guarnici%C3%B3n%20%28yuca%2C%20guineo%20o%20batata%29%3A%20%0ADirecci%C3%B3n%20de%20entrega%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
         </article>
       </div>
     </div>
@@ -436,8 +483,7 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
         <figure><video controls playsinline preload="none" poster="img/video-costillitas.webp" src="costillitas_de_cerdo.mp4" aria-label="Video: cortando las costillitas"></video><figcaption>Video: costillitas</figcaption></figure>
         <figure><a href="img/bandejas.webp"><img src="img/bandejas.webp" width="640" height="1149" loading="lazy" alt="Dos bandejas de costillitas y chicharrón con limones"></a><figcaption>Costillitas y chicharrón</figcaption></figure>
         <figure><video controls playsinline preload="none" poster="img/video-pancetas.webp" src="video-panceta.mp4" aria-label="Video: sirviendo la panceta rellena de moro"></video><figcaption>Video: panceta con moro</figcaption></figure>
-        <figure><a href="img/pancetas.webp"><img src="img/pancetas.webp" width="760" height="841" loading="lazy" alt="Panceta rellena de moro recién cortada"></a><figcaption>Panceta con moro</figcaption></figure>
-        <figure><a href="img/chicharron.webp"><img src="img/chicharron.webp" width="720" height="1260" loading="lazy" alt="Chicharrón en tiras recién frito"></a><figcaption>Chicharrón en tiras</figcaption></figure>
+        <figure><a href="img/caja-chicharron.webp"><img src="img/caja-chicharron.webp" width="576" height="830" loading="lazy" alt="Caja de chicharrón con limón, lista para llevar"></a><figcaption>Chicharrón para llevar</figcaption></figure>
       </div>
     </div>
   </section>
@@ -445,20 +491,16 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
   <section id="resenas" class="bloque">
     <div class="caja">
       <h2>Lo que dicen nuestros clientes</h2>
-      <p class="intro">Mensajes reales recibidos por WhatsApp.</p>
-    </div>
-    <div class="resenas" tabindex="0" role="region" aria-label="Reseñas de clientes">
-      <div>
-        <img src="img/resena-6.webp" width="515" height="380" loading="lazy" alt="Mensaje de cliente: «Todo excelente, las chicas quedaron malas, les encantó, hasta dijeron que iban a escribir. Todo bueno, no tengo quejas. A mi familia también les gustó mucho.»">
-        <img src="img/resena-3.webp" width="515" height="252" loading="lazy" alt="Mensaje de cliente: «Ya probé las costillas. No aguantaba el hambre. Aquí está todo el mundo fascinado.»">
-      </div>
-      <div>
-        <img src="img/resena-5.webp" width="591" height="781" loading="lazy" alt="Conversación con cliente: «Se pasaron con la de ayer, les cuento que no quedó nada, ni la salsa, se la metieron con pan.»">
-      </div>
-      <div>
-        <img src="img/resena-1.webp" width="515" height="252" loading="lazy" alt="Mensaje de cliente: «Todo espectacular, solo que me quedé apetitosa de la costilla. Suerte que no estaba embarazada.»">
-        <img src="img/resena-4.webp" width="515" height="272" loading="lazy" alt="Mensaje de cliente con fotos de su plato servido: «Excelente.»">
-        <img src="img/resena-2.webp" width="640" height="171" loading="lazy" alt="Mensaje de cliente: «Se la comió tu esposo, qué rica está eso. ¡Madre mía!»">
+      <p class="intro">Fragmentos de mensajes reales de WhatsApp, sin nombres por privacidad.</p>
+      <div class="resenas">
+        <blockquote class="grande"><p>«Se pasaron con la de ayer, les cuento que no quedó nada nada nada ni la salsa se la metieron con pan»</p></blockquote>
+        <ul>
+          <li><blockquote><p>«Todo excelente [...] Todo bueno no tengo quejas! A mi familia también les gustó mucho»</p></blockquote></li>
+          <li><blockquote><p>«Ya probé las costillas. No aguantaba el hambre. Aquí está todo el mundo fascinado»</p></blockquote></li>
+          <li><blockquote><p>«Todo espectacular, solo que me quedé apetitosa de la costilla»</p></blockquote></li>
+          <li><blockquote><p>«[...] que rica está eso.... Madre mía!»</p></blockquote></li>
+          <li><blockquote><p>«Excelente»</p></blockquote></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -476,6 +518,7 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
         </div>
         <dl>
           <dt>Horario</dt><dd>Domingos desde las 12:00 PM</dd>
+          <dt>Delivery</dt><dd>Incluido en los combos. Para otros platos, pregunta por WhatsApp.</dd>
           <dt>Teléfono y WhatsApp</dt><dd><a href="tel:+18498473780">849-847-3780</a></dd>
           <dt>Instagram</dt><dd><a href="https://www.instagram.com/elcompa_chicharronrd" target="_blank" rel="noopener">@elcompa_chicharronrd</a></dd>
         </dl>
@@ -486,10 +529,15 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
 
 <footer>
   <strong>El Compa Chicharrones</strong>
-  Sabor dominicano en San Isidro © 2026
+  <p>Calle 4ta, El Bonito, San Isidro, Santo Domingo Este</p>
+  <p>Domingos desde las 12:00 PM</p>
+  <a href="tel:+18498473780">849-847-3780</a>
+  <a href="https://www.instagram.com/elcompa_chicharronrd" target="_blank" rel="noopener">@elcompa_chicharronrd</a>
+  <p>© 2026</p>
 </footer>
 
 <div class="barra">
+  <p class="resumen" role="status"></p>
   <a class="btn wa" data-item="general" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20hacer%20un%20pedido%20para%20el%20domingo."><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
   <a class="btn naranja" href="https://www.google.com/maps?cid=10787695509168162863" target="_blank" rel="noopener">Cómo llegar</a>
 </div>
@@ -501,6 +549,79 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
   const barra = document.querySelector('.barra');
   new IntersectionObserver(([e]) => barra.classList.toggle('fuera', e.isIntersecting))
     .observe(document.getElementById('pedir-portada'));
+
+  // Pedido: junta varios platos en un solo mensaje. Sin JavaScript, cada botón abre WhatsApp con su plato.
+  const RD = n => 'RD$' + n.toLocaleString('en-US');
+  const generales = document.querySelectorAll('a[data-item="general"]');
+  const mensajeVacio = generales[0].href;
+  let guardado = {};
+  try { guardado = JSON.parse(sessionStorage.getItem('pedido')) || {}; } catch {}
+
+  const platos = [...document.querySelectorAll('a[data-nombre]')].map(boton => {
+    const { item, nombre, precio, tipo } = boton.dataset;
+    const plato = { item, nombre, precio: +precio, tipo, n: guardado[item]?.n || 0, boton };
+    boton.textContent = 'Agregar';
+    boton.setAttribute('role', 'button');
+    boton.setAttribute('aria-label', `Agregar ${nombre} al pedido`);
+    if (boton.classList.contains('wa')) boton.classList.replace('wa', 'naranja');
+
+    const caja = plato.caja = document.createElement('div');
+    caja.className = 'cantidad';
+    caja.setAttribute('role', 'group');
+    caja.setAttribute('aria-label', `Cantidad de ${nombre}`);
+    caja.innerHTML = '<button type="button" aria-label="Quitar uno">−</button><output></output><button type="button" aria-label="Agregar uno más">+</button>';
+    const [menos, mas] = caja.querySelectorAll('button');
+    const cambiar = d => { plato.n = Math.min(99, plato.n + d); pintar(); };
+    menos.onclick = () => { cambiar(-1); if (!plato.n) boton.focus(); };
+    mas.onclick = () => cambiar(1);
+    boton.onclick = e => {
+      e.preventDefault();
+      cambiar(1);
+      mas.focus({ preventScroll: true });
+      gtag('event', 'agrega_plato', { producto: item });
+    };
+    boton.onkeydown = e => { if (e.key === ' ') { e.preventDefault(); boton.click(); } };
+    boton.after(caja);
+
+    if (tipo === 'combo') {
+      plato.elige = document.createElement('label');
+      plato.elige.className = 'elige';
+      plato.elige.innerHTML = 'Guarnición <select><option value="">Elige una</option><option>yuca</option><option>guineo</option><option>batata</option></select>';
+      plato.select = plato.elige.querySelector('select');
+      plato.select.value = guardado[item]?.g || '';
+      plato.select.onchange = pintar;
+      caja.after(plato.elige);
+    }
+    return plato;
+  });
+
+  function pintar() {
+    platos.forEach(p => {
+      p.boton.hidden = p.n > 0;
+      p.caja.hidden = !p.n;
+      if (p.elige) p.elige.hidden = !p.n;
+      p.caja.querySelector('output').textContent = p.tipo === 'lb' ? p.n + ' lb' : p.n;
+    });
+    const pedido = platos.filter(p => p.n);
+    const desde = pedido.some(p => p.tipo === 'desde') ? 'desde ' : '';
+    const total = desde + RD(pedido.reduce((t, p) => t + p.n * p.precio, 0));
+    const cuanto = p => p.tipo === 'lb' ? `${p.n} lb de ${p.nombre}` : `${p.n} x ${p.nombre}`;
+
+    document.body.classList.toggle('con-pedido', pedido.length > 0);
+    const [fuerte, detalle] = [document.createElement('strong'), document.createElement('span')];
+    fuerte.textContent = desde ? 'Desde ' + total.slice(desde.length) : 'Total ' + total;
+    detalle.textContent = pedido.map(cuanto).join(', ');
+    document.querySelector('.resumen').replaceChildren(...(pedido.length ? [fuerte, detalle] : []));
+
+    const lineas = pedido.map(p => `- ${cuanto(p)}: ${p.tipo === 'desde' ? 'desde ' : ''}${RD(p.n * p.precio)}`
+      + (p.select ? `\n  Guarnición${p.select.value ? ': ' + p.select.value : ' (yuca, guineo o batata): '}` : ''));
+    const entrega = pedido.some(p => p.tipo === 'combo') ? 'Dirección de entrega: ' : '¿Lo recojo o hay delivery a mi dirección?: ';
+    const mensaje = ['Hola, quiero este pedido para el domingo:', ...lineas, `Total según la web: ${total}`, entrega].join('\n');
+    generales.forEach(a => a.href = pedido.length ? 'https://wa.me/18498473780?text=' + encodeURIComponent(mensaje) : mensajeVacio);
+    document.querySelector('.barra .wa').lastChild.textContent = pedido.length ? 'Enviar pedido' : 'Pedir por WhatsApp';
+    try { sessionStorage.setItem('pedido', JSON.stringify(Object.fromEntries(pedido.map(p => [p.item, { n: p.n, g: p.select?.value }])))); } catch {}
+  }
+  pintar();
 
   // Fotos ampliadas (sin JavaScript, el enlace abre la foto)
   const visor = document.getElementById('visor');
@@ -516,9 +637,9 @@ footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-se
   // Medir en Analytics qué botones traen pedidos
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
-    if (!a) return;
+    if (!a || e.defaultPrevented) return;
     const tipo = a.href.includes('wa.me') ? 'clic_whatsapp' : a.href.startsWith('tel:') ? 'clic_llamada' : a.href.includes('google.com/maps') ? 'clic_mapa' : '';
-    if (tipo) gtag('event', tipo, { producto: a.dataset.item || '' });
+    if (tipo) gtag('event', tipo, { producto: a.dataset.item === 'general' && document.body.classList.contains('con-pedido') ? 'pedido' : a.dataset.item || '' });
   });
 </script>
 </body>

@@ -2,7 +2,7 @@
   "name": "El Compa Chicharrones",
   "short_name": "El Compa",
   "id": "el-compa-chicharron-pwa-v1",
-  "description": "El mejor chicharrón dominicano. Ordena por WhatsApp.",
+  "description": "Chicharrón dominicano y costillitas por libra en San Isidro. Pide por WhatsApp.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
