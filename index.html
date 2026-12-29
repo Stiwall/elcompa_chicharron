@@ -1,1319 +1,525 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-DO">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="El Compa Chicharrones – El mejor chicharrón dominicano en San Isidro, El Bonito, República Dominicana. Chicharrón de cerdo crujiente, costillitas y más. Ordena por WhatsApp.">
-    <meta name="keywords" content="chicharron dominicano, chicharron san isidro, chicharron el bonito, chicharron republica dominicana, el compa chicharrones, comida dominicana, chicharron de cerdo, costillitas de cerdo, pierna de cerdo RD">
-    <meta name="theme-color" content="#FF8C00">
-    <meta name="robots" content="index, follow">
-    <meta name="author" content="El Compa Chicharrones">
-    <link rel="canonical" href="https://stiwall.github.io/elcompa_chicharron/">
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" href="icons/icon-192.png?v=1">
-    <link rel="apple-touch-icon" href="icons/icon-192.png?v=1">
-    <title>El Compa Chicharrones | Chicharrón Dominicano en San Isidro, RD</title>
-
-    <!-- Open Graph / Facebook / WhatsApp -->
-    <meta property="og:type" content="restaurant">
-    <meta property="og:url" content="https://stiwall.github.io/elcompa_chicharron/">
-    <meta property="og:title" content="El Compa Chicharrones | Chicharrón Dominicano en San Isidro">
-    <meta property="og:description" content="El mejor chicharrón dominicano en San Isidro, El Bonito. Hecho al momento, 100% dominicano. Ordena por WhatsApp ahora.">
-    <meta property="og:image" content="https://stiwall.github.io/elcompa_chicharron/chicharron.jpg">
-    <meta property="og:locale" content="es_DO">
-    <meta property="og:site_name" content="El Compa Chicharrones">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="El Compa Chicharrones | Chicharrón Dominicano en San Isidro">
-    <meta name="twitter:description" content="El mejor chicharrón dominicano en San Isidro, El Bonito. Hecho al momento. Ordena por WhatsApp.">
-    <meta name="twitter:image" content="https://stiwall.github.io/elcompa_chicharron/chicharron.jpg">
-
-    <!-- Google Analytics GA4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BDX5236PXY"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-BDX5236PXY');
-    </script>
-
-    <!-- Schema.org Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FoodEstablishment",
-      "name": "El Compa Chicharrones",
-      "description": "El mejor chicharrón dominicano en San Isidro, El Bonito, República Dominicana.",
-      "url": "https://stiwall.github.io/elcompa_chicharron/",
-      "image": "https://stiwall.github.io/elcompa_chicharron/chicharron.jpg",
-      "servesCuisine": "Dominican",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Calle 4ta El Bonito, detrás del play, al lado del colmado La Gata",
-        "addressLocality": "San Isidro, Santo Domingo Este",
-        "postalCode": "11513",
-        "addressCountry": "DO"
-      },
-      "telephone": "+1-849-847-3780",
-      "priceRange": "RD$",
-      "openingHoursSpecification": {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00"},
-      "menu": "https://stiwall.github.io/elcompa_chicharron/",
-      "hasMap": "https://www.google.com/maps?cid=10787695509168162863",
-      "sameAs": [
-        "https://www.instagram.com/elcompa_chicharronrd"
-      ]
-    }
-    </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-        --negro:  #1A1A1B;
-        --naranja: #FF8C00;
-        --amarillo: #FFC300;
-        --blanco:  #FDFDFD;
-        --green:   #16a34a;
-        --gray:    #f4f4f5;
-        --muted:   #71717a;
-        --white:   #FDFDFD;
-        --radius:  18px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-        font-family: 'DM Sans', sans-serif;
-        background: #FDFDFD;
-        color: var(--negro);
-        -webkit-tap-highlight-color: transparent;
-        overflow-x: hidden;
-    }
-
-    .brand { font-family: 'Abril Fatface', cursive; letter-spacing: 2px; }
-
-    /* ── SPLASH SCREEN ── */
-    #splash {
-        position: fixed; inset: 0;
-        background: var(--negro);
-        display: flex; flex-direction: column;
-        align-items: center; justify-content: center;
-        z-index: 9999;
-        transition: opacity 0.5s ease, visibility 0.5s;
-    }
-    #splash.hide { opacity: 0; visibility: hidden; }
-
-    #splash img {
-        width: 120px; height: 120px;
-        border-radius: 50%;
-        border: 3px solid var(--naranja);
-        object-fit: cover;
-        animation: splashPop 0.6s cubic-bezier(.34,1.56,.64,1) both;
-    }
-
-    #splash h1 {
-        font-family: 'Abril Fatface', cursive;
-        font-size: 32px;
-        letter-spacing: 3px;
-        color: var(--white);
-        margin-top: 16px;
-        animation: splashPop 0.6s 0.15s cubic-bezier(.34,1.56,.64,1) both;
-    }
-
-    #splash p {
-        font-size: 11px;
-        font-weight: 600;
-        color: var(--amarillo);
-        text-transform: uppercase;
-        letter-spacing: 0.2em;
-        margin-top: 6px;
-        animation: splashPop 0.6s 0.25s cubic-bezier(.34,1.56,.64,1) both;
-    }
-
-    @keyframes splashPop {
-        from { opacity: 0; transform: scale(0.7) translateY(20px); }
-        to   { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    /* ── STATUS BAR ── */
-    .status-bar {
-        background: var(--negro);
-        color: var(--amarillo);
-        font-size: 11px;
-        font-weight: 700;
-        text-align: center;
-        padding: 7px 16px;
-        letter-spacing: 0.08em;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-    }
-
-    .status-dot {
-        width: 7px; height: 7px;
-        background: #22c55e;
-        border-radius: 50%;
-        animation: blink 1.5s ease-in-out infinite;
-    }
-
-    @keyframes blink {
-        0%,100% { opacity: 1; }
-        50%      { opacity: 0.3; }
-    }
-
-    /* ── HEADER ── */
-    header {
-        background: var(--white);
-        border-bottom: 1px solid #e4e4e7;
-        position: sticky;
-        top: 0;
-        z-index: 200;
-    }
-
-    .header-inner {
-        max-width: 520px;
-        margin: 0 auto;
-        padding: 12px 16px 0;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .logo-wrap {
-        width: 46px; height: 46px;
-        border-radius: 50%;
-        overflow: hidden;
-        border: 2px solid var(--naranja);
-        flex-shrink: 0;
-    }
-
-    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .header-text h1 {
-        font-family: 'Abril Fatface', cursive;
-        font-size: 20px;
-        letter-spacing: 1.5px;
-        color: var(--naranja);
-        line-height: 1;
-    }
-
-    .header-text p {
-        font-size: 10px;
-        font-weight: 600;
-        color: var(--muted);
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        margin-top: 1px;
-    }
-
-    .header-wa {
-        margin-left: auto;
-        background: var(--green);
-        color: #fff;
-        border: none;
-        border-radius: 10px;
-        padding: 8px 14px;
-        font-size: 12px;
-        font-weight: 800;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        text-decoration: none;
-        flex-shrink: 0;
-    }
-
-    /* ── NAV TABS ── */
-    .nav-tabs {
-        max-width: 520px;
-        margin: 0 auto;
-        display: flex;
-        gap: 0;
-        margin-top: 10px;
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-    .nav-tabs::-webkit-scrollbar { display: none; }
-
-    .tab {
-        flex: 1;
-        min-width: 80px;
-        padding: 10px 6px;
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--muted);
-        background: none;
-        border: none;
-        border-bottom: 2px solid transparent;
-        cursor: pointer;
-        transition: color 0.2s, border-color 0.2s;
-        white-space: nowrap;
-    }
-
-    .tab.active { color: var(--naranja); border-bottom-color: var(--naranja); }
-
-    /* ── MAIN ── */
-    main {
-        max-width: 520px;
-        margin: 0 auto;
-        padding: 0 0 90px;
-    }
-
-    /* ── SECTIONS ── */
-    .section { display: none; }
-    .section.active { display: block; }
-
-    /* ── HERO ── */
-    .hero {
-        position: relative;
-        height: 260px;
-        overflow: hidden;
-        margin: 16px 16px 0;
-        border-radius: var(--radius);
-    }
-
-    @media(min-width:480px) { .hero { height: 320px; } }
-
-    .hero video, .hero .hero-img {
-        width: 100%; height: 100%;
-        object-fit: cover;
-        display: block;
-    }
-
-    .hero-overlay {
-        position: absolute; inset: 0;
-        background: linear-gradient(160deg, transparent 30%, rgba(0,0,0,0.75) 100%);
-        padding: 20px;
-        display: flex; flex-direction: column; justify-content: flex-end;
-    }
-
-    .hero-tag {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        background: var(--amarillo);
-        color: var(--negro);
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        padding: 4px 10px;
-        border-radius: 20px;
-        width: fit-content;
-        margin-bottom: 8px;
-    }
-
-    .hero-overlay h2 {
-        font-family: 'Abril Fatface', cursive;
-        font-size: 42px;
-        letter-spacing: 2px;
-        color: #fff;
-        line-height: 1;
-    }
-
-    .hero-overlay p {
-        font-size: 13px;
-        font-weight: 500;
-        color: rgba(255,255,255,0.8);
-        margin-top: 4px;
-    }
-
-    /* ── CTA ── */
-    .cta-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        padding: 14px 16px;
-    }
-
-    .cta-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 14px;
-        border-radius: 14px;
-        font-size: 13px;
-        font-weight: 800;
-        letter-spacing: 0.03em;
-        text-decoration: none;
-        border: none;
-        cursor: pointer;
-        transition: transform 0.15s, opacity 0.15s;
-    }
-
-    .cta-btn:active { transform: scale(0.97); }
-    .cta-red   { background: var(--naranja); color: #fff; }
-    .cta-green { background: var(--green); color: #fff; }
-
-    /* ── PILLS / CATEGORIES ── */
-    .cat-scroll {
-        display: flex;
-        gap: 8px;
-        padding: 4px 16px 12px;
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-    .cat-scroll::-webkit-scrollbar { display: none; }
-
-    .cat-pill {
-        flex-shrink: 0;
-        padding: 7px 16px;
-        border-radius: 20px;
-        font-size: 12px;
-        font-weight: 700;
-        background: var(--white);
-        border: 1.5px solid #e4e4e7;
-        color: var(--muted);
-        cursor: pointer;
-        transition: background 0.2s, color 0.2s, border-color 0.2s;
-        white-space: nowrap;
-    }
-
-    .cat-pill.on {
-        background: var(--negro);
-        color: #fff;
-        border-color: var(--negro);
-    }
-
-    /* ── SECTION LABEL ── */
-    .sec-label {
-        font-size: 18px;
-        font-weight: 800;
-        padding: 4px 16px 12px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .sec-label span { font-size: 12px; font-weight: 600; color: var(--naranja); }
-
-    /* ── FEATURED CARD (horizontal big) ── */
-    .feat-card {
-        margin: 0 16px 12px;
-        background: var(--white);
-        border-radius: var(--radius);
-        overflow: hidden;
-        display: flex;
-        box-shadow: 0 2px 16px rgba(0,0,0,0.07);
-        position: relative;
-        cursor: pointer;
-        transition: transform 0.2s;
-    }
-    .feat-card:active { transform: scale(0.99); }
-
-    .feat-card-img {
-        width: 130px;
-        min-height: 130px;
-        flex-shrink: 0;
-        object-fit: cover;
-        display: block;
-        background: #eee;
-    }
-
-    .feat-card-body {
-        padding: 14px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        flex: 1;
-    }
-
-    .feat-card-body h3 {
-        font-size: 14px;
-        font-weight: 800;
-        line-height: 1.2;
-        margin-bottom: 4px;
-    }
-
-    .feat-card-body p {
-        font-size: 11px;
-        color: var(--muted);
-        line-height: 1.5;
-        flex: 1;
-    }
-
-    .feat-card-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 10px;
-    }
-
-    .price {
-        font-size: 16px;
-        font-weight: 800;
-        color: var(--negro);
-    }
-
-    .price sub {
-        font-size: 11px;
-        font-weight: 600;
-        color: var(--muted);
-        vertical-align: baseline;
-        margin-left: 2px;
-    }
-
-    .add-btn {
-        background: var(--naranja);
-        color: #fff;
-        border: none;
-        border-radius: 10px;
-        width: 34px; height: 34px;
-        font-size: 18px;
-        display: flex; align-items: center; justify-content: center;
-        cursor: pointer;
-        transition: transform 0.15s;
-        text-decoration: none;
-        flex-shrink: 0;
-    }
-    .add-btn:active { transform: scale(0.9); }
-
-    .badge-top {
-        position: absolute;
-        top: 10px; left: 10px;
-        background: var(--amarillo);
-        color: var(--negro);
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        padding: 3px 8px;
-        border-radius: 6px;
-    }
-
-    .badge-order {
-        position: absolute;
-        top: 10px; right: 10px;
-        background: #fff;
-        color: var(--negro);
-        font-size: 9px;
-        font-weight: 800;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        padding: 3px 8px;
-        border-radius: 6px;
-        border: 1px solid #e4e4e7;
-    }
-
-    /* ── VIDEO CARD ── */
-    .vid-card {
-        margin: 0 16px 12px;
-        background: var(--white);
-        border-radius: var(--radius);
-        overflow: hidden;
-        box-shadow: 0 2px 16px rgba(0,0,0,0.07);
-    }
-
-    .vid-card-media {
-        position: relative;
-        height: 200px;
-        overflow: hidden;
-    }
-
-    .vid-card-media video {
-        width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-
-    .vid-badge {
-        position: absolute;
-        top: 10px; left: 10px;
-        background: rgba(0,0,0,0.65);
-        color: #fff;
-        font-size: 10px;
-        font-weight: 700;
-        padding: 4px 10px;
-        border-radius: 20px;
-        display: flex; align-items: center; gap: 5px;
-    }
-
-    .vid-card-body {
-        padding: 14px 16px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .vid-card-body h3 { font-size: 14px; font-weight: 800; }
-    .vid-card-body p  { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    /* ── GUARNICIONES SCROLL ── */
-    .side-scroll {
-        display: flex;
-        gap: 10px;
-        padding: 0 16px 4px;
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-    .side-scroll::-webkit-scrollbar { display: none; }
-
-    .side-item {
-        flex-shrink: 0;
-        width: 110px;
-        background: var(--white);
-        border-radius: 14px;
-        overflow: hidden;
-        border: 1px solid #f0f0f0;
-    }
-
-    .side-item img {
-        width: 100%; height: 80px;
-        object-fit: cover; display: block;
-        background: #eee;
-    }
-
-    .side-item p {
-        font-size: 10px;
-        font-weight: 700;
-        text-align: center;
-        padding: 8px 6px;
-        line-height: 1.3;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
-    }
-
-    /* ── PILLARS ── */
-    .pillars {
-        display: grid;
-        grid-template-columns: repeat(3,1fr);
-        gap: 10px;
-        padding: 0 16px 20px;
-    }
-
-    .pillar {
-        background: var(--white);
-        border-radius: 14px;
-        padding: 14px 8px;
-        text-align: center;
-        border: 1px solid #f0f0f0;
-    }
-
-    .pillar .ico { font-size: 24px; margin-bottom: 6px; }
-    .pillar p { font-size: 11px; font-weight: 700; color: #333; line-height: 1.3; }
-
-    /* ── REVIEWS ── */
-    .reviews-wrap {
-        padding: 0 16px 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .review-card {
-        background: var(--white);
-        border-radius: 16px;
-        padding: 16px;
-        border: 1px solid #f0f0f0;
-        opacity: 0;
-        transform: translateY(16px);
-        transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-
-    .review-card.visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    .review-header {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 8px;
-    }
-
-    .review-avatar {
-        width: 36px; height: 36px;
-        border-radius: 50%;
-        font-size: 18px;
-        display: flex; align-items: center; justify-content: center;
-        flex-shrink: 0;
-    }
-
-    .review-header h4 { font-size: 13px; font-weight: 800; }
-
-    .stars { color: var(--amarillo); font-size: 11px; margin-top: 1px; }
-
-    .review-card p {
-        font-size: 12px;
-        color: #444;
-        line-height: 1.6;
-        font-style: italic;
-    }
-
-    /* ── GALLERY ── */
-    .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-        padding: 0 16px 20px;
-    }
-
-    .gallery-grid .g-item {
-        border-radius: 10px;
-        overflow: hidden;
-        aspect-ratio: 1;
-        background: #ddd;
-        cursor: pointer;
-        position: relative;
-    }
-
-    .gallery-grid .g-item:first-child {
-        grid-column: span 2;
-        grid-row: span 2;
-        border-radius: 14px;
-    }
-
-    .gallery-grid img {
-        width: 100%; height: 100%;
-        object-fit: cover; display: block;
-        transition: transform 0.3s ease;
-    }
-
-    .gallery-grid .g-item:hover img { transform: scale(1.05); }
-
-    /* ── LIGHTBOX ── */
-    #lightbox {
-        display: none;
-        position: fixed; inset: 0;
-        background: rgba(0,0,0,0.92);
-        z-index: 9000;
-        align-items: center; justify-content: center;
-    }
-    #lightbox.open { display: flex; }
-
-    #lightbox img {
-        max-width: 92vw;
-        max-height: 85vh;
-        border-radius: 14px;
-        object-fit: contain;
-    }
-
-    #lightbox-close {
-        position: absolute;
-        top: 18px; right: 18px;
-        width: 38px; height: 38px;
-        background: rgba(255,255,255,0.15);
-        border: none; border-radius: 50%;
-        color: #fff; font-size: 18px;
-        cursor: pointer;
-        display: flex; align-items: center; justify-content: center;
-    }
-
-    /* ── CONTACT ── */
-    .contact-wrap {
-        padding: 0 16px 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .contact-card {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 18px;
-        border-radius: 16px;
-        text-decoration: none;
-        color: #fff;
-        font-weight: 700;
-        transition: opacity 0.2s, transform 0.15s;
-    }
-    .contact-card:active { transform: scale(0.98); }
-
-    .contact-card .c-icon { font-size: 24px; flex-shrink: 0; }
-    .contact-card .c-label { font-size: 10px; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2px; }
-    .contact-card .c-val  { font-size: 17px; font-weight: 800; }
-
-    .cc-wa { background: linear-gradient(135deg, #16a34a, #22c55e); }
-    .cc-ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); }
-
-    /* ── WA FLOAT ── */
-    /* Video facade */
-    #hero-vid, .vid-facade { position:relative;width:100%;height:100%;cursor:pointer;overflow:hidden; }
-    .play-btn { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;background:rgba(255,140,0,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;pointer-events:none; }
-    .play-btn-sm { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:rgba(255,140,0,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;pointer-events:none; }
-    .vid-badge-overlay { position:absolute;top:10px;left:10px;background:rgba(0,0,0,0.65);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;display:flex;align-items:center;gap:5px; }
-
-    .wa-float {
-        position: fixed;
-        bottom: 22px; right: 18px;
-        width: 56px; height: 56px;
-        background: var(--green);
-        border-radius: 50%;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 26px; color: #fff;
-        text-decoration: none;
-        z-index: 500;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-        animation: waGlow 2.5s ease-in-out infinite;
-    }
-
-    @keyframes waGlow {
-        0%,100% { box-shadow: 0 4px 20px rgba(22,163,74,0.35); }
-        50%      { box-shadow: 0 4px 28px rgba(22,163,74,0.7); }
-    }
-
-    /* ── FOOTER ── */
-    footer {
-        background: var(--negro);
-        padding: 28px 16px;
-        text-align: center;
-    }
-    footer .brand { font-size: 22px; color: var(--naranja); }
-    footer small  { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 0.15em; }
-
-    /* ── SKELETON ── */
-    .sk {
-        background: linear-gradient(90deg, #e8e8e8 25%, #f2f2f2 50%, #e8e8e8 75%);
-        background-size: 200% 100%;
-        animation: sk 1.4s infinite;
-    }
-    @keyframes sk { 0%{ background-position:200% 0 } 100%{ background-position:-200% 0 } }
-
-    /* ── FADE IN ── */
-    @keyframes fadeUp {
-        from { opacity:0; transform:translateY(14px); }
-        to   { opacity:1; transform:translateY(0); }
-    }
-    .fu { animation: fadeUp 0.4s ease both; }
-    .fu1 { animation-delay: 0.05s; }
-    .fu2 { animation-delay: 0.10s; }
-    .fu3 { animation-delay: 0.15s; }
-    .fu4 { animation-delay: 0.20s; }
-    .fu5 { animation-delay: 0.25s; }
-
-    /* ── RATING SUMMARY ── */
-    .rating-bar {
-        background: var(--white);
-        border-radius: 16px;
-        padding: 16px;
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        border: 1px solid #f0f0f0;
-        margin: 0 16px 12px;
-    }
-
-    .rating-big {
-        font-size: 44px;
-        font-weight: 800;
-        line-height: 1;
-        color: var(--negro);
-    }
-
-    .rating-big span { font-size: 18px; color: var(--muted); }
-
-    .rating-stars { color: var(--amarillo); font-size: 16px; margin-bottom: 4px; }
-    .rating-count { font-size: 11px; color: var(--muted); font-weight: 600; }
-    body{padding-bottom:96px} footer{padding-bottom:110px!important} @media(min-width:900px){main{max-width:860px;margin:0 auto}}
-.hero-overlay p{text-shadow:0 2px 8px rgba(0,0,0,.85)} .hero-overlay h2{text-shadow:0 2px 10px rgba(0,0,0,.7)} #s-reviews img{max-width:560px;margin-left:auto!important;margin-right:auto!important}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Compa Chicharrones | Chicharrón Dominicano en San Isidro, RD</title>
+<meta name="description" content="Chicharrón de cerdo crujiente y costillitas a RD$600 la libra en El Bonito, San Isidro. Combos familiares con delivery. Domingos desde las 12:00 PM. Pide por WhatsApp: 849-847-3780.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#080200">
+<link rel="canonical" href="https://stiwall.github.io/elcompa_chicharron/">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png?v=1">
+<link rel="apple-touch-icon" href="icons/icon-192.png?v=1">
+
+<!-- Vista previa al compartir (WhatsApp, Facebook, X) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stiwall.github.io/elcompa_chicharron/">
+<meta property="og:title" content="El Compa Chicharrones | Chicharrón Dominicano en San Isidro">
+<meta property="og:description" content="Chicharrón y costillitas a RD$600 la libra. Combos familiares con delivery. Domingos desde las 12:00 PM en El Bonito, San Isidro.">
+<meta property="og:image" content="https://stiwall.github.io/elcompa_chicharron/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chicharrón de cerdo con limón, El Compa Chicharrones">
+<meta property="og:locale" content="es_DO">
+<meta property="og:site_name" content="El Compa Chicharrones">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BDX5236PXY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BDX5236PXY');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  "@id": "https://stiwall.github.io/elcompa_chicharron/#negocio",
+  "name": "El Compa Chicharrones",
+  "description": "Chicharrón de cerdo, costillitas y combos familiares en El Bonito, San Isidro, República Dominicana.",
+  "url": "https://stiwall.github.io/elcompa_chicharron/",
+  "logo": "https://stiwall.github.io/elcompa_chicharron/icons/icon-512.png",
+  "image": [
+    "https://stiwall.github.io/elcompa_chicharron/img/compartir.jpg",
+    "https://stiwall.github.io/elcompa_chicharron/img/surtido.webp"
+  ],
+  "servesCuisine": "Dominicana",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle 4ta, El Bonito, detrás del play, al lado del colmado La Gata",
+    "addressLocality": "San Isidro, Santo Domingo Este",
+    "postalCode": "11513",
+    "addressCountry": "DO"
+  },
+  "telephone": "+1-849-847-3780",
+  "priceRange": "RD$100 - RD$5,200",
+  "currenciesAccepted": "DOP",
+  "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": "https://schema.org/Sunday", "opens": "12:00"},
+  "hasMap": "https://www.google.com/maps?cid=10787695509168162863",
+  "sameAs": ["https://www.instagram.com/elcompa_chicharronrd"],
+  "hasMenu": {
+    "@type": "Menu",
+    "url": "https://stiwall.github.io/elcompa_chicharron/#menu",
+    "hasMenuSection": [
+      {"@type": "MenuSection", "name": "Platos", "hasMenuItem": [
+        {"@type": "MenuItem", "name": "Chicharrón de cerdo", "description": "Precio por libra", "offers": {"@type": "Offer", "price": "600", "priceCurrency": "DOP"}},
+        {"@type": "MenuItem", "name": "Costillitas de cerdo", "description": "Precio por libra", "offers": {"@type": "Offer", "price": "600", "priceCurrency": "DOP"}},
+        {"@type": "MenuItem", "name": "Pancetas con moro", "description": "Por encargo", "offers": {"@type": "Offer", "price": "280", "priceCurrency": "DOP"}},
+        {"@type": "MenuItem", "name": "Arroz con beicon", "offers": {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "minPrice": "280", "priceCurrency": "DOP"}}},
+        {"@type": "MenuItem", "name": "Pierna de cerdo entera", "description": "Por encargo"}
+      ]},
+      {"@type": "MenuSection", "name": "Combos familiares", "hasMenuItem": [
+        {"@type": "MenuItem", "name": "Combo 1", "description": "6 a 8 personas, delivery incluido", "offers": {"@type": "Offer", "price": "2800", "priceCurrency": "DOP"}},
+        {"@type": "MenuItem", "name": "Combo 2", "description": "10 a 12 personas, delivery incluido", "offers": {"@type": "Offer", "price": "4000", "priceCurrency": "DOP"}},
+        {"@type": "MenuItem", "name": "Combo 3", "description": "15 a 17 personas, delivery incluido", "offers": {"@type": "Offer", "price": "5200", "priceCurrency": "DOP"}}
+      ]},
+      {"@type": "MenuSection", "name": "Guarniciones", "hasMenuItem": [
+        {"@type": "MenuItem", "name": "Tostones", "offers": {"@type": "Offer", "price": "100", "priceCurrency": "DOP"}},
+        {"@type": "MenuItem", "name": "Yuca con cebollita", "offers": {"@type": "Offer", "price": "100", "priceCurrency": "DOP"}},
+        {"@type": "MenuItem", "name": "Guineítos hervidos", "offers": {"@type": "Offer", "price": "100", "priceCurrency": "DOP"}},
+        {"@type": "MenuItem", "name": "Batata frita", "offers": {"@type": "Offer", "price": "100", "priceCurrency": "DOP"}}
+      ]}
+    ]
+  }
+}
+</script>
+
+<style>
+@font-face { font-family: 'Bebas Neue'; src: url(fonts/bebas-neue.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(fonts/inter.woff2) format('woff2'); font-weight: 400 800; font-display: swap; }
+
+:root {
+  --quemado: #080200;   /* fondo */
+  --brasa:   #1b0d05;   /* tarjetas */
+  --borde:   #3a2010;
+  --fuego:   #FF8C00;   /* acento */
+  --crema:   #fff5e6;   /* texto */
+  --beige:   #d0a980;   /* texto secundario */
+  --wa:      #25D366;
+  --radio:   14px;
+  --lado:    16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font: 400 16px/1.5 'Inter', system-ui, sans-serif;
+  background: var(--quemado); color: var(--crema);
+  -webkit-tap-highlight-color: transparent;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+ul { list-style: none; }
+svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; }
+section { scroll-margin-top: 60px; }
+
+.caja { max-width: 1120px; margin: 0 auto; padding: 0 var(--lado); }
+.bloque { padding-top: 56px; }
+h1, h2, h3, .cifra { font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; line-height: .95; }
+h2 { font-size: clamp(42px, 6vw, 64px); }
+h3 { font-size: 30px; }
+.intro { color: var(--beige); margin-top: 8px; max-width: 58ch; text-wrap: pretty; }
+.cifra { font-size: 34px; color: var(--fuego); white-space: nowrap; }
+.cifra small { font: 500 14px 'Inter', sans-serif; color: var(--beige); }
+
+.saltar { position: absolute; left: -999px; top: 8px; z-index: 30; background: var(--crema); color: var(--quemado); padding: 12px 16px; border-radius: 12px; }
+.saltar:focus { left: 8px; }
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 48px; padding: 10px 20px; border-radius: 12px;
+  font-weight: 700; font-size: 16px; line-height: 1.2; text-decoration: none; white-space: nowrap;
+  transition: transform .15s ease-out, filter .15s ease-out;
+}
+.btn:active { transform: scale(.97); }
+.wa      { background: var(--wa); color: #04210f; }
+.naranja { background: var(--fuego); color: var(--quemado); }
+.negro   { background: var(--quemado); color: var(--crema); }
+.linea   { border: 1.5px solid #7a5234; color: var(--crema); }
+@media (hover: hover) { .btn:hover { filter: brightness(1.1); } .linea:hover { border-color: var(--fuego); } }
+
+/* Cabecera: en el teléfono solo se queda fijo el menú */
+header { position: sticky; top: -60px; z-index: 20; background: var(--quemado); border-bottom: 1px solid var(--borde); }
+.marca { display: flex; align-items: center; gap: 10px; height: 60px; text-decoration: none; font: 400 26px/1 'Bebas Neue', Impact, sans-serif; letter-spacing: .02em; }
+.marca img { width: 44px; height: 44px; border-radius: 50%; }
+nav ul { display: flex; justify-content: space-between; }
+nav a { display: flex; align-items: center; min-height: 46px; font-size: 14.5px; font-weight: 600; text-decoration: none; }
+header .btn { display: none; }
+
+/* Portada, con el borde quebrado como el cuerito */
+.hero-foto { position: relative; height: clamp(230px, 36vh, 340px); background: var(--fuego); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 17px), 97.0% calc(100% - 16px), 94.1% calc(100% - 12px), 90.2% calc(100% - 19px), 86.5% calc(100% - 14px), 84.2% calc(100% - 14px), 79.7% calc(100% - 18px), 77.0% calc(100% - 18px), 75.0% calc(100% - 15px), 72.9% calc(100% - 20px), 70.3% calc(100% - 1px), 65.6% calc(100% - 17px), 63.8% calc(100% - 3px), 58.7% calc(100% - 22px), 55.7% calc(100% - 8px), 52.0% calc(100% - 10px), 47.0% calc(100% - 20px), 43.1% calc(100% - 13px), 40.7% calc(100% - 15px), 38.7% calc(100% - 24px), 34.1% calc(100% - 11px), 31.0% calc(100% - 18px), 29.1% calc(100% - 5px), 27.2% calc(100% - 21px), 24.0% calc(100% - 16px), 22.3% calc(100% - 13px), 18.9% calc(100% - 9px), 17.1% calc(100% - 19px), 14.2% calc(100% - 6px), 10.7% calc(100% - 16px), 8.8% calc(100% - 14px), 4.9% calc(100% - 12px), 2.8% calc(100% - 1px), 0% calc(100% - 9px)); }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), 97.0% calc(100% - 21px), 94.1% calc(100% - 17px), 90.2% calc(100% - 24px), 86.5% calc(100% - 19px), 84.2% calc(100% - 19px), 79.7% calc(100% - 23px), 77.0% calc(100% - 23px), 75.0% calc(100% - 20px), 72.9% calc(100% - 25px), 70.3% calc(100% - 6px), 65.6% calc(100% - 22px), 63.8% calc(100% - 8px), 58.7% calc(100% - 27px), 55.7% calc(100% - 13px), 52.0% calc(100% - 15px), 47.0% calc(100% - 25px), 43.1% calc(100% - 18px), 40.7% calc(100% - 20px), 38.7% calc(100% - 29px), 34.1% calc(100% - 16px), 31.0% calc(100% - 23px), 29.1% calc(100% - 10px), 27.2% calc(100% - 26px), 24.0% calc(100% - 21px), 22.3% calc(100% - 18px), 18.9% calc(100% - 14px), 17.1% calc(100% - 24px), 14.2% calc(100% - 11px), 10.7% calc(100% - 21px), 8.8% calc(100% - 19px), 4.9% calc(100% - 17px), 2.8% calc(100% - 6px), 0% calc(100% - 14px)); }
+.hero-texto { padding-top: 18px; }
+h1 { font-size: clamp(68px, 23vw, 104px); line-height: .86; }
+h1 span { color: var(--fuego); display: block; }
+.hero-texto p { font-size: 17px; margin: 16px 0 20px; max-width: 44ch; }
+.acciones { display: grid; gap: 10px; }
+
+/* Menú */
+.libra { display: grid; gap: 16px; margin-top: 24px; }
+.plato { background: var(--brasa); border-radius: var(--radio); overflow: hidden; }
+.plato > img { width: 100%; height: 230px; object-fit: cover; }
+.plato-texto { padding: 18px 16px 16px; }
+.plato-texto h3 { font-size: 36px; }
+.plato p { color: var(--beige); margin-top: 6px; }
+.pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.libra .cifra { font-size: 50px; }
+.otros { display: grid; gap: 12px; margin-top: 16px; }
+.otros .plato { display: grid; grid-template-columns: 112px 1fr; }
+.otros .plato > img { height: 100%; min-height: 150px; }
+.otros .plato-texto { padding: 14px; display: flex; flex-direction: column; }
+.otros h3 { font-size: 27px; }
+.otros p { font-size: 15px; line-height: 1.4; }
+.otros .pie { margin-top: auto; padding-top: 12px; }
+.otros .cifra { font-size: 30px; }
+.otros .btn { min-height: 44px; padding: 8px 14px; font-size: 15px; }
+.guarn { margin-top: 28px; }
+.guarn ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin-top: 10px; }
+.guarn li { padding: 11px 0; border-bottom: 1px solid var(--borde); font-weight: 600; }
+
+/* Combos */
+#combos { margin-top: 56px; background: var(--fuego); color: var(--quemado); padding: 44px 0 48px; }
+#combos .intro { color: #2b1200; font-weight: 500; }
+#combos :focus-visible { outline-color: var(--quemado); }
+.combos { margin-top: 20px; }
+.combo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 18px 0; border-top: 2px solid var(--quemado); }
+.combo h3 { font-size: 26px; }
+.combo .cifra { color: inherit; font-size: 52px; }
+.combo p { font-weight: 600; font-size: 15px; }
+.combo .btn { grid-column: 2; grid-row: 1 / span 3; }
+
+/* Fotos y videos */
+.fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
+.fotos a, .fotos video { display: block; aspect-ratio: 3/4; width: 100%; border-radius: var(--radio); overflow: hidden; background: var(--brasa); }
+.fotos img { width: 100%; height: 100%; }
+.fotos img, .fotos video { object-fit: cover; }
+.fotos figcaption { font-size: 14px; color: var(--beige); padding: 6px 2px 8px; }
+dialog { margin: auto; border: 0; background: none; max-width: 96vw; max-height: 94vh; }
+dialog::backdrop { background: rgba(8,2,0,.94); }
+dialog img { max-width: 94vw; max-height: 82vh; border-radius: var(--radio); }
+dialog button { display: block; margin: 0 0 10px auto; min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--crema); color: var(--quemado); font: 700 16px 'Inter', sans-serif; cursor: pointer; }
+
+/* Reseñas: capturas reales de WhatsApp */
+.resenas { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 12px; margin-top: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--lado); padding: 0 var(--lado) 12px; scrollbar-color: #7a5234 transparent; }
+.resenas > div { display: grid; gap: 12px; align-content: start; scroll-snap-align: start; }
+.resenas img { width: 100%; height: auto; border-radius: var(--radio); }
+
+/* Ubicación */
+.llegar { display: grid; gap: 24px; margin-top: 24px; }
+.llegar address { font-style: normal; font-size: 18px; }
+.llegar address strong { font: 400 32px/1.05 'Bebas Neue', Impact, sans-serif; display: block; margin-bottom: 6px; }
+dt { color: var(--beige); font-size: 14px; }
+dd { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+dd a { display: inline-block; padding: 9px 0; text-underline-offset: 4px; }
+
+footer { margin-top: 56px; border-top: 1px solid var(--borde); padding: 28px 0 104px; text-align: center; color: var(--beige); font-size: 14px; }
+footer strong { display: block; font: 400 28px/1.1 'Bebas Neue', Impact, sans-serif; color: var(--fuego); }
+
+/* Barra fija del teléfono */
+.barra { position: fixed; inset: auto 0 0; z-index: 25; display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; padding: 10px var(--lado) calc(10px + env(safe-area-inset-bottom)); background: var(--quemado); border-top: 1px solid var(--borde); transition: transform .2s ease-out, visibility .2s; }
+.barra.fuera { transform: translateY(100%); visibility: hidden; }
+.barra .btn { padding: 10px 4px; font-size: clamp(14px, 4.1vw, 16px); }
+
+@media (min-width: 640px) {
+  .acciones { display: flex; }
+  .libra { grid-template-columns: 1fr 1fr; }
+  .guarn ul { grid-template-columns: repeat(4, 1fr); }
+  .fotos { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+}
+
+@media (min-width: 900px) {
+  :root { --lado: 32px; }
+  .bloque { padding-top: 88px; }
+  header { top: 0; }
+  header .caja { display: flex; align-items: center; gap: 28px; height: 68px; }
+  nav { margin-left: auto; }
+  nav ul { gap: 28px; }
+  nav a { font-size: 15px; }
+  header .btn { display: inline-flex; min-height: 44px; }
+  section { scroll-margin-top: 84px; }
+  .barra { display: none; }
+  footer { padding-bottom: 32px; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: min(640px, calc(100vh - 68px)); }
+  .hero-foto { order: 2; height: auto; clip-path: polygon(100% 0, 100% 100%, 29px 100%, 27px 97.0%, 20px 94.1%, 32px 90.2%, 24px 86.5%, 24px 84.2%, 31px 79.7%, 31px 77.0%, 26px 75.0%, 34px 72.9%, 2px 70.3%, 29px 65.6%, 5px 63.8%, 37px 58.7%, 14px 55.7%, 17px 52.0%, 34px 47.0%, 22px 43.1%, 26px 40.7%, 41px 38.7%, 19px 34.1%, 31px 31.0%, 8px 29.1%, 36px 27.2%, 27px 24.0%, 22px 22.3%, 15px 18.9%, 32px 17.1%, 10px 14.2%, 27px 10.7%, 24px 8.8%, 20px 4.9%, 2px 2.8%, 15px 0%); }
+  .hero-foto img { position: absolute; inset: 0; clip-path: polygon(100% 0, 100% 100%, 36px 100%, 34px 97.0%, 27px 94.1%, 39px 90.2%, 31px 86.5%, 31px 84.2%, 38px 79.7%, 38px 77.0%, 33px 75.0%, 41px 72.9%, 9px 70.3%, 36px 65.6%, 12px 63.8%, 44px 58.7%, 21px 55.7%, 24px 52.0%, 41px 47.0%, 29px 43.1%, 33px 40.7%, 48px 38.7%, 26px 34.1%, 38px 31.0%, 15px 29.1%, 43px 27.2%, 34px 24.0%, 29px 22.3%, 22px 18.9%, 39px 17.1%, 17px 14.2%, 34px 10.7%, 31px 8.8%, 27px 4.9%, 9px 2.8%, 22px 0%); }
+  .hero-texto { align-self: center; margin: 0; padding: 32px 40px 32px max(32px, calc((100vw - 1120px) / 2 + 32px)); }
+  h1 { font-size: clamp(80px, 9vw, 132px); }
+  .hero-texto p { font-size: 19px; margin: 22px 0 28px; }
+
+  .libra { gap: 20px; }
+  .plato > img { height: 320px; }
+  .plato-texto { padding: 24px; }
+  .otros { grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+  .otros .plato { grid-template-columns: 1fr; grid-template-rows: 190px 1fr; }
+  .otros .plato > img { height: 190px; min-height: 0; }
+  .otros .plato-texto { padding: 18px; }
+
+  #combos { margin-top: 88px; padding: 64px 0; }
+  .combos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 32px; }
+  .combo { display: block; padding: 22px 0 0; }
+  .combo h3 { font-size: 32px; }
+  .combo .cifra { font-size: 84px; margin: 6px 0; }
+  .combo .btn { margin-top: 18px; }
+
+  .resenas { max-width: 1120px; margin-inline: auto; grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 16px; overflow: visible; }
+  .resenas > div { gap: 16px; }
+  .llegar { grid-template-columns: 1.3fr 1fr; gap: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
 </style>
 </head>
 <body>
 
-<!-- SPLASH -->
-<div id="splash">
-    <img src="icons/icon-192.png?v=1" alt="Logo" style="animation:splashPop 0.6s cubic-bezier(.34,1.56,.64,1) both">
-    <h1>EL COMPA</h1>
-    <p>Chicharrones Dominicanos 🇩🇴</p>
-</div>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</svg>
 
-<!-- STATUS BAR -->
-<div class="status-bar">
-    <div class="status-dot"></div>
-    Domingos desde las 12:00 PM · Ordena por WhatsApp
-</div>
+<a class="saltar" href="#menu">Ir al menú</a>
 
-<!-- HEADER -->
 <header>
-    <div class="header-inner">
-        <div class="logo-wrap">
-            <img loading="lazy" src="icons/icon-192.png?v=1" alt="Logo El Compa">
-        </div>
-        <div class="header-text">
-            <h1>EL COMPA CHICHARRONES</h1>
-            <p>Sabor Dominicano 🇩🇴</p>
-        </div>
-        <a href="https://wa.me/18498473780?text=Hola!%20Quiero%20hacer%20un%20pedido%20🐷"
-           class="header-wa" rel="noopener noreferrer">
-            <i class="fab fa-whatsapp"></i> Pedir
-        </a>
-    </div>
-
-    <div class="nav-tabs">
-        <button class="tab active" data-sec="home" onclick="goTo('home')">🏠 Inicio</button>
-        <button class="tab" data-sec="menu" onclick="goTo('menu')">🍖 Menú</button>
-        <button class="tab" data-sec="gallery" onclick="goTo('gallery')">📸 Fotos</button>
-        <button class="tab" data-sec="reviews" onclick="goTo('reviews')">⭐ Reseñas</button>
-        <button class="tab" data-sec="contact" onclick="goTo('contact')">📞 Contacto</button>
-    </div>
+  <div class="caja">
+    <a class="marca" href="#inicio"><img src="img/logo.webp" width="44" height="44" alt=""> El Compa Chicharrones</a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#combos">Combos</a></li>
+        <li><a href="#fotos">Fotos</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+    </nav>
+    <a class="btn wa" data-item="general" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20hacer%20un%20pedido%20para%20el%20domingo."><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+  </div>
 </header>
 
 <main>
+  <section id="inicio" class="hero">
+    <div class="hero-foto">
+      <picture>
+        <source media="(min-width: 900px)" srcset="img/portada-d.webp" width="1000" height="1197">
+        <img src="img/portada-m.webp" width="820" height="631" fetchpriority="high" alt="Chicharrón de cerdo recién hecho con limón">
+      </picture>
+    </div>
+    <div class="caja hero-texto">
+      <h1>Chicharrón <span>que cruje</span></h1>
+      <p>Chicharrón dominicano y costillitas por libra, hechos al momento en El Bonito, San Isidro. <strong>Domingos desde las 12:00 PM.</strong></p>
+      <div class="acciones">
+        <a class="btn wa" id="pedir-portada" data-item="general" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20hacer%20un%20pedido%20para%20el%20domingo."><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
+        <a class="btn linea" href="#combos">Ver combos familiares</a>
+      </div>
+    </div>
+  </section>
 
-    <!-- ══ HOME ══ -->
-    <section id="s-home" class="section active">
+  <section id="menu" class="bloque">
+    <div class="caja">
+      <h2>Menú</h2>
+      <p class="intro">Toca «Pedir» en lo que quieras y se abre WhatsApp con el mensaje ya escrito.</p>
 
-        <!-- Hero -->
-        <div class="hero fu">
-            <img class="hero-img" src="portada.jpg" alt="Chicharrón crujiente El Compa">
-            <div class="hero-overlay">
-                <div class="hero-tag"><i class="fas fa-fire"></i> Recién Hecho</div>
-                <h2>¡CRUJIENTES!</h2>
-                <p>El mejor chicharrón dominicano, hecho al momento.</p>
+      <div class="libra">
+        <article class="plato">
+          <img src="img/chicharron.webp" width="720" height="1260" loading="lazy" alt="Tiras de chicharrón de cerdo con el cuerito dorado">
+          <div class="plato-texto">
+            <h3>Chicharrón de cerdo</h3>
+            <p>Piel crujiente y carne jugosa. El favorito de todos.</p>
+            <div class="pie">
+              <div class="cifra">RD$600 <small>la libra</small></div>
+              <a class="btn wa" data-item="chicharron" aria-label="Pedir chicharrón de cerdo por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20chicharr%C3%B3n%20de%20cerdo%20%28RD%24600%20la%20libra%29.%20Cantidad%20de%20libras%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
             </div>
+          </div>
+        </article>
+        <article class="plato">
+          <img src="img/costillitas.webp" width="800" height="533" loading="lazy" alt="Costillitas de cerdo en salsa BBQ">
+          <div class="plato-texto">
+            <h3>Costillitas de cerdo</h3>
+            <p>Sazonadas con la receta secreta de la casa.</p>
+            <div class="pie">
+              <div class="cifra">RD$600 <small>la libra</small></div>
+              <a class="btn wa" data-item="costillitas" aria-label="Pedir costillitas de cerdo por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20costillitas%20de%20cerdo%20%28RD%24600%20la%20libra%29.%20Cantidad%20de%20libras%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="otros">
+        <article class="plato">
+          <img src="img/pancetas.webp" width="760" height="841" loading="lazy" alt="Panceta de cerdo rellena de moro, cortada">
+          <div class="plato-texto">
+            <h3>Pancetas con moro</h3>
+            <p>Rellenas de moro dominicano. Por encargo.</p>
+            <div class="pie">
+              <div class="cifra">RD$280</div>
+              <a class="btn wa" data-item="pancetas" aria-label="Pedir pancetas con moro por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20encargar%20pancetas%20con%20moro%20%28RD%24280%29.%20Cantidad%3A%20">Pedir</a>
+            </div>
+          </div>
+        </article>
+        <article class="plato">
+          <img src="img/arroz.webp" width="560" height="560" loading="lazy" alt="Bandeja de arroz con beicon">
+          <div class="plato-texto">
+            <h3>Arroz con beicon</h3>
+            <p>Un clásico para acompañar la carne.</p>
+            <div class="pie">
+              <div class="cifra"><small>Desde</small> RD$280</div>
+              <a class="btn wa" data-item="arroz" aria-label="Pedir arroz con beicon por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20arroz%20con%20beicon%20%28desde%20RD%24280%29.%20Cantidad%3A%20">Pedir</a>
+            </div>
+          </div>
+        </article>
+        <article class="plato">
+          <img src="img/pierna.webp" width="640" height="427" loading="lazy" alt="Pierna de cerdo entera horneada">
+          <div class="plato-texto">
+            <h3>Pierna de cerdo entera</h3>
+            <p>Horneada lento, para celebraciones. Por encargo.</p>
+            <div class="pie">
+              <div class="cifra"><small>A consultar</small></div>
+              <a class="btn wa" data-item="pierna" aria-label="Consultar precio de la pierna de cerdo por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20encargar%20una%20pierna%20de%20cerdo%20entera.%20%C2%BFQu%C3%A9%20precio%20tiene%3F%20Fecha%3A%20">Consultar</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="guarn">
+        <h3>Guarniciones <span class="cifra">RD$100</span></h3>
+        <ul>
+          <li>Tostones</li>
+          <li>Yuca con cebollita</li>
+          <li>Guineítos hervidos</li>
+          <li>Batata frita</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="combos">
+    <div class="caja">
+      <h2>Combos familiares</h2>
+      <p class="intro">Chicharrón crujiente, costillas BBQ y longaniza artesanal, con guarnición a elegir: yuca, guineo o batata. Delivery incluido.</p>
+      <div class="combos">
+        <article class="combo">
+          <h3>Combo 1</h3>
+          <div class="cifra">RD$2,800</div>
+          <p>6 a 8 personas</p>
+          <a class="btn negro" data-item="combo-1" aria-label="Pedir el Combo 1 por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20el%20Combo%201%20%286%20a%208%20personas%2C%20RD%242%2C800%20con%20delivery%29.%20Guarnici%C3%B3n%20%28yuca%2C%20guineo%20o%20batata%29%3A%20%0ADirecci%C3%B3n%20de%20entrega%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+        </article>
+        <article class="combo">
+          <h3>Combo 2</h3>
+          <div class="cifra">RD$4,000</div>
+          <p>10 a 12 personas</p>
+          <a class="btn negro" data-item="combo-2" aria-label="Pedir el Combo 2 por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20el%20Combo%202%20%2810%20a%2012%20personas%2C%20RD%244%2C000%20con%20delivery%29.%20Guarnici%C3%B3n%20%28yuca%2C%20guineo%20o%20batata%29%3A%20%0ADirecci%C3%B3n%20de%20entrega%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+        </article>
+        <article class="combo">
+          <h3>Combo 3</h3>
+          <div class="cifra">RD$5,200</div>
+          <p>15 a 17 personas</p>
+          <a class="btn negro" data-item="combo-3" aria-label="Pedir el Combo 3 por WhatsApp" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20el%20Combo%203%20%2815%20a%2017%20personas%2C%20RD%245%2C200%20con%20delivery%29.%20Guarnici%C3%B3n%20%28yuca%2C%20guineo%20o%20batata%29%3A%20%0ADirecci%C3%B3n%20de%20entrega%3A%20"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="fotos" class="bloque">
+    <div class="caja">
+      <h2>Así sale de la cocina</h2>
+      <div class="fotos">
+        <figure><a href="img/surtido.webp"><img src="img/surtido.webp" width="720" height="956" loading="lazy" alt="Bandeja de chicharrón de cerdo con limones"></a><figcaption>Bandeja de chicharrón</figcaption></figure>
+        <figure><video controls playsinline preload="none" poster="img/video-costillitas.webp" src="costillitas_de_cerdo.mp4" aria-label="Video: cortando las costillitas"></video><figcaption>Video: costillitas</figcaption></figure>
+        <figure><a href="img/bandejas.webp"><img src="img/bandejas.webp" width="640" height="1149" loading="lazy" alt="Dos bandejas de costillitas y chicharrón con limones"></a><figcaption>Costillitas y chicharrón</figcaption></figure>
+        <figure><video controls playsinline preload="none" poster="img/video-pancetas.webp" src="video-panceta.mp4" aria-label="Video: sirviendo la panceta rellena de moro"></video><figcaption>Video: panceta con moro</figcaption></figure>
+        <figure><a href="img/pancetas.webp"><img src="img/pancetas.webp" width="760" height="841" loading="lazy" alt="Panceta rellena de moro recién cortada"></a><figcaption>Panceta con moro</figcaption></figure>
+        <figure><a href="img/chicharron.webp"><img src="img/chicharron.webp" width="720" height="1260" loading="lazy" alt="Chicharrón en tiras recién frito"></a><figcaption>Chicharrón en tiras</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="resenas" class="bloque">
+    <div class="caja">
+      <h2>Lo que dicen nuestros clientes</h2>
+      <p class="intro">Mensajes reales recibidos por WhatsApp.</p>
+    </div>
+    <div class="resenas" tabindex="0" role="region" aria-label="Reseñas de clientes">
+      <div>
+        <img src="img/resena-6.webp" width="515" height="380" loading="lazy" alt="Mensaje de cliente: «Todo excelente, las chicas quedaron malas, les encantó, hasta dijeron que iban a escribir. Todo bueno, no tengo quejas. A mi familia también les gustó mucho.»">
+        <img src="img/resena-3.webp" width="515" height="252" loading="lazy" alt="Mensaje de cliente: «Ya probé las costillas. No aguantaba el hambre. Aquí está todo el mundo fascinado.»">
+      </div>
+      <div>
+        <img src="img/resena-5.webp" width="591" height="781" loading="lazy" alt="Conversación con cliente: «Se pasaron con la de ayer, les cuento que no quedó nada, ni la salsa, se la metieron con pan.»">
+      </div>
+      <div>
+        <img src="img/resena-1.webp" width="515" height="252" loading="lazy" alt="Mensaje de cliente: «Todo espectacular, solo que me quedé apetitosa de la costilla. Suerte que no estaba embarazada.»">
+        <img src="img/resena-4.webp" width="515" height="272" loading="lazy" alt="Mensaje de cliente con fotos de su plato servido: «Excelente.»">
+        <img src="img/resena-2.webp" width="640" height="171" loading="lazy" alt="Mensaje de cliente: «Se la comió tu esposo, qué rica está eso. ¡Madre mía!»">
+      </div>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="bloque">
+    <div class="caja">
+      <h2>Estamos en El Bonito</h2>
+      <div class="llegar">
+        <div>
+          <address><strong>Calle 4ta, El Bonito, San Isidro</strong>Detrás del play, al lado del colmado La Gata. Santo Domingo Este.</address>
+          <div class="acciones" style="margin-top:20px">
+            <a class="btn naranja" href="https://www.google.com/maps?cid=10787695509168162863" target="_blank" rel="noopener">Cómo llegar en Google Maps</a>
+            <a class="btn wa" data-item="general" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20hacer%20un%20pedido%20para%20el%20domingo."><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
+          </div>
         </div>
-
-        <!-- CTA -->
-        <div class="cta-row fu fu1">
-            <button class="cta-btn cta-red" onclick="goTo('menu')">
-                <i class="fas fa-utensils"></i> Ver Menú
-            </button>
-            <a href="https://wa.me/18498473780?text=Hola!%20Quiero%20hacer%20un%20pedido%20🐷"
-               class="cta-btn cta-green" rel="noopener noreferrer">
-                <i class="fab fa-whatsapp"></i> Ordenar
-            </a>
-        </div>
-
-        <!-- Pillars -->
-        <div class="pillars fu fu2">
-            <div class="pillar"><div class="ico">🔥</div><p>Hecho al Momento</p></div>
-            <div class="pillar"><div class="ico">🥩</div><p>100% Dominicano</p></div>
-            <div class="pillar"><div class="ico">📦</div><p>Encargos</p></div>
-        </div>
-
-        <!-- Rating summary -->
-        <div class="rating-bar fu fu3">
-            <div>
-                <div class="rating-big">Dom<span> 12 PM</span></div>
-            </div>
-            <div>
-                
-                <div class="rating-count">El Bonito, San Isidro</div>
-            </div>
-        </div>
-
-        <!-- Preview: top platos -->
-        <div class="sec-label fu fu3">
-            <b>Lo Más Pedido</b>
-            <span onclick="goTo('menu')" style="cursor:pointer;">Ver todo →</span>
-        </div>
-
-        <div class="feat-card fu fu4" onclick="goTo('menu')">
-            <span class="badge-top">⭐ #1</span>
-            <img loading="lazy" class="feat-card-img sk"
-                 src="chicharron_cerdo2.jpeg"
-                 alt="Chicharrón"
-                 onload="this.classList.remove('sk')"
-                 onerror="this.src='https://placehold.co/130x130/e63946/fff?text=🐷'; this.classList.remove('sk')">
-            <div class="feat-card-body">
-                <div>
-                    <h3>Chicharrón de Cerdo</h3>
-                    <p>Piel súper crujiente, carne jugosa. El favorito de todos.</p>
-                </div>
-                <div class="feat-card-footer">
-                    <div class="price">RD$600 <sub>/ lb</sub></div>
-                    <a href="https://wa.me/18498473780?text=Quiero%20Chicharrón%20de%20Cerdo%20🐷"
-                       class="add-btn" onclick="event.stopPropagation()" rel="noopener noreferrer">
-                        <i class="fab fa-whatsapp" style="font-size:16px;"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="feat-card fu fu5" onclick="goTo('menu')">
-            <img loading="lazy" class="feat-card-img sk"
-                 src="costillitas.jpg" alt="Costillitas"
-                 onload="this.classList.remove('sk')"
-                 onerror="this.src='https://placehold.co/130x130/c1121f/fff?text=🍖'; this.classList.remove('sk')">
-            <div class="feat-card-body">
-                <div>
-                    <h3>Costillitas de Cerdo</h3>
-                    <p>Sazonadas con receta secreta de la casa.</p>
-                </div>
-                <div class="feat-card-footer">
-                    <div class="price">RD$600 <sub>/ lb</sub></div>
-                    <a href="https://wa.me/18498473780?text=Quiero%20Costillitas%20de%20Cerdo%20🍖"
-                       class="add-btn" onclick="event.stopPropagation()" rel="noopener noreferrer">
-                        <i class="fab fa-whatsapp" style="font-size:16px;"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div style="padding: 4px 16px 8px;">
-            <button class="cta-btn cta-red" style="font-size:13px;" onclick="goTo('menu')">
-                <i class="fas fa-th-list"></i> Ver Menú Completo
-            </button>
-        </div>
-
-
-        <div class="sec-label"><b>Combos Familiares</b></div>
-        <p style="padding:0 16px 12px;text-align:center">Chicharrón crujiente, costillas BBQ y longaniza artesanal con guarnición a elegir: yuca, guineo o batata.</p>
-        <div style="background:#fff;border:1px solid #f0e2d0;border-radius:16px;padding:16px;margin:0 16px 12px;text-align:center"><h3 style="margin:0">Combo 1</h3><p style="margin:6px 0">6-8 personas · Delivery incluido</p><p style="font-size:24px;font-weight:800;color:#cc2200;margin:6px 0">RD$2,800</p><a href="https://wa.me/18498473780?text=Quiero%20el%20Combo%201" style="display:inline-block;background:#25D366;color:#fff;padding:10px 22px;border-radius:12px;font-weight:700;text-decoration:none">Pedir por WhatsApp</a></div><div style="background:#fff;border:1px solid #f0e2d0;border-radius:16px;padding:16px;margin:0 16px 12px;text-align:center"><h3 style="margin:0">Combo 2</h3><p style="margin:6px 0">10-12 personas · Delivery incluido</p><p style="font-size:24px;font-weight:800;color:#cc2200;margin:6px 0">RD$4,000</p><a href="https://wa.me/18498473780?text=Quiero%20el%20Combo%202" style="display:inline-block;background:#25D366;color:#fff;padding:10px 22px;border-radius:12px;font-weight:700;text-decoration:none">Pedir por WhatsApp</a></div><div style="background:#fff;border:1px solid #f0e2d0;border-radius:16px;padding:16px;margin:0 16px 12px;text-align:center"><h3 style="margin:0">Combo 3</h3><p style="margin:6px 0">15-17 personas · Delivery incluido</p><p style="font-size:24px;font-weight:800;color:#cc2200;margin:6px 0">RD$5,200</p><a href="https://wa.me/18498473780?text=Quiero%20el%20Combo%203" style="display:inline-block;background:#25D366;color:#fff;padding:10px 22px;border-radius:12px;font-weight:700;text-decoration:none">Pedir por WhatsApp</a></div>
-        <div class="sec-label"><b>Lo que dicen nuestros clientes</b><span onclick="goTo('reviews')" style="cursor:pointer">Ver todas →</span></div>
-        <div style="padding:0 16px 24px">
-        <img loading="lazy" src="resenas/resena-5.jpg" alt="Reseña real de cliente por WhatsApp" style="width:100%;border-radius:16px;margin-bottom:14px;display:block">
-        <img loading="lazy" src="resenas/resena-3.jpg" alt="Reseña real de cliente por WhatsApp" style="width:100%;border-radius:16px;margin-bottom:14px;display:block">
-        <img loading="lazy" src="resenas/resena-6.jpg" alt="Reseña real de cliente por WhatsApp" style="width:100%;border-radius:16px;display:block">
-        </div>
-    </section>
-
-    <!-- ══ MENU ══ -->
-    <section id="s-menu" class="section">
-
-        <!-- Categories -->
-        <div style="padding:16px 0 4px;">
-            <div class="cat-scroll">
-                <div class="cat-pill on" data-cat="all" onclick="filterMenu(this,'all')">Todos</div>
-                <div class="cat-pill" data-cat="principales" onclick="filterMenu(this,'principales')">🥩 Principales</div>
-                <div class="cat-pill" data-cat="guarniciones" onclick="filterMenu(this,'guarniciones')">🍟 Guarniciones</div>
-                <div class="cat-pill" data-cat="encargo" onclick="filterMenu(this,'encargo')">📦 Por Encargo</div>
-            </div>
-        </div>
-
-        <!-- Platos principales -->
-        <div data-group="principales">
-
-            <div class="sec-label"><b>Platos Principales</b></div>
-
-            <!-- Chicharrón -->
-            <div class="feat-card" data-cat="principales">
-                <span class="badge-top">⭐ Top</span>
-                <img loading="lazy" class="feat-card-img sk"
-                     src="chicharron_cerdo2.jpeg" alt="Chicharrón"
-                     onload="this.classList.remove('sk')"
-                     onerror="this.src='https://placehold.co/130x130/e63946/fff?text=🐷'; this.classList.remove('sk')">
-                <div class="feat-card-body">
-                    <div>
-                        <h3>Chicharrón de Cerdo</h3>
-                        <p>Piel crujiente y carne jugosa. El rey de la mesa dominicana.</p>
-                    </div>
-                    <div class="feat-card-footer">
-                        <div class="price">RD$600 <sub>/ lb</sub></div>
-                        <a href="https://wa.me/18498473780?text=Quiero%20Chicharrón%20de%20Cerdo%20🐷"
-                           class="add-btn" rel="noopener noreferrer">
-                            <i class="fab fa-whatsapp" style="font-size:16px;"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Costillitas -->
-            <div class="vid-card" data-cat="principales">
-                <div class="vid-card-media">
-                    <div class="vid-badge"><i class="fas fa-video"></i> Video en vivo</div>
-                    <div class="vid-facade" onclick="playVid(this,'t401t6m-BbU')">
-                        <img loading="lazy" src="https://img.youtube.com/vi/t401t6m-BbU/maxresdefault.jpg" alt="Costillitas" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='https://img.youtube.com/vi/t401t6m-BbU/hqdefault.jpg'">
-                        <div class="play-btn-sm"><i class="fas fa-play"></i></div>
-                        <div class="vid-badge-overlay"><i class="fas fa-video"></i> Video</div>
-                    </div>
-                </div>
-                <div class="vid-card-body">
-                    <div>
-                        <h3>Costillitas de Cerdo</h3>
-                        <p>Sazonadas con nuestra receta secreta de la casa.</p>
-                    </div>
-                    <div style="text-align:right;">
-                        <div class="price" style="margin-bottom:6px;">RD$600 <sub>/ lb</sub></div>
-                        <a href="https://wa.me/18498473780?text=Quiero%20Costillitas%20de%20Cerdo%20🍖"
-                           class="add-btn" rel="noopener noreferrer">
-                            <i class="fab fa-whatsapp" style="font-size:16px;"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pancetas VIDEO -->
-            <div class="vid-card" data-cat="encargo">
-                <div class="vid-card-media">
-                    <div class="vid-badge"><i class="fas fa-video"></i> Video en vivo</div>
-                    <div class="vid-facade" onclick="playVid(this,'mOZNIwGy9UQ')">
-                        <img loading="lazy" src="https://img.youtube.com/vi/mOZNIwGy9UQ/maxresdefault.jpg" alt="Pancetas" style="width:100%;height:100%;object-fit:cover;" onerror="this.src='https://img.youtube.com/vi/mOZNIwGy9UQ/hqdefault.jpg'">
-                        <div class="play-btn-sm"><i class="fas fa-play"></i></div>
-                        <div class="vid-badge-overlay"><i class="fas fa-video"></i> Video</div>
-                    </div>
-                </div>
-                <div class="vid-card-body">
-                    <div>
-                        <h3>Pancetas con Moro</h3>
-                        <p>Pancetas rellenas con moro dominicano tradicional.</p><div class="price">RD$280</div>
-                    </div>
-                    <div style="text-align:right;">
-                        <div class="price" style="margin-bottom:6px; font-size:13px; color:#b45309;">📦 Por Encargo</div>
-                        <a href="https://wa.me/18498473780?text=Quiero%20Pancetas%20con%20Moro%20🥩"
-                           class="add-btn" rel="noopener noreferrer">
-                            <i class="fab fa-whatsapp" style="font-size:16px;"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Arroz Beicón -->
-            <div class="feat-card" data-cat="principales">
-                <img loading="lazy" class="feat-card-img sk"
-                     src="arroz_beicon_new.jpg"
-                     alt="Arroz Beicón"
-                     onload="this.classList.remove('sk')"
-                     onerror="this.src='https://placehold.co/130x130/1d3557/fff?text=🍚'; this.classList.remove('sk')">
-                <div class="feat-card-body">
-                    <div>
-                        <h3>Arroz con Beicón</h3>
-                        <p>Un clásico que no puede faltar en la mesa dominicana.</p>
-                    </div>
-                    <div class="feat-card-footer">
-                        <div class="price">Desde RD$280</div>
-                        <a href="https://wa.me/18498473780?text=Quiero%20Arroz%20con%20Beicón%20🍚"
-                           class="add-btn" rel="noopener noreferrer">
-                            <i class="fab fa-whatsapp" style="font-size:16px;"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Por Encargo -->
-        <div data-group="encargo">
-            <div class="sec-label"><b>Por Encargo</b></div>
-
-            <div class="feat-card" data-cat="encargo">
-                <span class="badge-order"><i class="fas fa-calendar-alt"></i> Encargo</span>
-                <img loading="lazy" class="feat-card-img sk"
-                     src="pierna_cerdo.jpg" alt="Pierna de Cerdo"
-                     onload="this.classList.remove('sk')"
-                     onerror="this.src='https://placehold.co/130x130/c1121f/fff?text=🍗'; this.classList.remove('sk')">
-                <div class="feat-card-body">
-                    <div>
-                        <h3>Pierna de Cerdo Entera</h3>
-                        <p>Horneada lentamente. Ideal para celebraciones y eventos especiales.</p>
-                    </div>
-                    <div class="feat-card-footer">
-                        <div class="price">Consultar</div>
-                        <a href="https://wa.me/18498473780?text=Quiero%20encargar%20una%20Pierna%20de%20Cerdo%20🐷"
-                           class="add-btn" rel="noopener noreferrer">
-                            <i class="fab fa-whatsapp" style="font-size:16px;"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Guarniciones -->
-        <div data-group="guarniciones">
-            <div class="sec-label"><b>Guarniciones</b></div>
-
-            <div class="side-scroll" style="padding-bottom:16px;">
-                <div class="side-item" data-cat="guarniciones">
-                    <img loading="lazy" src="https://mojo.generalmills.com/api/public/content/hcIw3ZXl0kG9nd7NgKFZCA_gmi_hi_res_jpeg.jpeg?v=a0177c38&t=16e3ce250f244648bef28c5949fb99ff"
-                         class="sk" alt="Tostones" loading="lazy"
-                         onload="this.classList.remove('sk')"
-                         onerror="this.src='https://placehold.co/110x80/ffb703/fff?text=Tostones'; this.classList.remove('sk')">
-                    <p>Tostones</p><p><strong>RD$100</strong></p>
-                </div>
-                <div class="side-item" data-cat="guarniciones">
-                    <img src="https://familiakitchen.com/wp-content/uploads/2023/08/IMG_9270-Yuca-con-mojo.jpg.webp"
-                         class="sk" alt="Yuca" loading="lazy"
-                         onload="this.classList.remove('sk')"
-                         onerror="this.src='https://placehold.co/110x80/ffb703/fff?text=Yuca'; this.classList.remove('sk')">
-                    <p>Yuca con Cebollita</p><p><strong>RD$100</strong></p>
-                </div>
-                <div class="side-item" data-cat="guarniciones">
-                    <img src="https://healthiersteps.com/wp-content/uploads/2019/09/guineos-en-escabeche.jpg"
-                         class="sk" alt="Guineitos" loading="lazy"
-                         onload="this.classList.remove('sk')"
-                         onerror="this.src='https://placehold.co/110x80/ffb703/fff?text=Guineitos'; this.classList.remove('sk')">
-                    <p>Guineitos Hervidos</p><p><strong>RD$100</strong></p>
-                </div>
-                <div class="side-item" data-cat="guarniciones">
-                    <img src="https://content.jwplatform.com/thumbs/ronn9n2u-720.jpg"
-                         class="sk" alt="Batata" loading="lazy"
-                         onload="this.classList.remove('sk')"
-                         onerror="this.src='https://placehold.co/110x80/ffb703/fff?text=Batata'; this.classList.remove('sk')">
-                    <p>Batata Frita</p><p><strong>RD$100</strong></p>
-                </div>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- ══ GALLERY ══ -->
-    <section id="s-gallery" class="section">
-        <div class="sec-label" style="padding-top:16px;"><b>Galería de Fotos</b></div>
-
-        <div class="gallery-grid">
-            <div class="g-item" onclick="openLb(this)">
-                <img loading="lazy" src="IMG20260222WA0019.jpg" alt="Chicharrón y costillas">
-            </div>
-            <div class="g-item" onclick="openLb(this)">
-                <img loading="lazy" src="IMG20260222WA0021.jpg" alt="Pierna de cerdo entera">
-            </div>
-            <div class="g-item" onclick="openLb(this)">
-                <img loading="lazy" src="IMG20260222WA0018.jpg" alt="Costillitas de cerdo">
-            </div>
-            <div class="g-item" onclick="openLb(this)">
-                <img loading="lazy" src="pierna_cerdo.jpg" alt="Surtido El Compa">
-            </div>
-            <div class="g-item" onclick="openLb(this)">
-                <img loading="lazy" src="chicharron.jpg" alt="El Compa Chicharrones">
-            </div>
-            <div class="g-item" onclick="openLb(this)">
-                <img loading="lazy" src="costillitas.jpg" alt="Costillitas de cerdo">
-            </div>
-        </div>
-    </section>
-
-    <!-- ══ REVIEWS ══ -->
-    <section id="s-reviews" class="section">
-            <div>
-                
-                
-            </div>
-        </div>
-
-
-        <div style="padding:8px 16px 24px">
-            <h2 style="text-align:center;margin:8px 0 4px">Lo que dicen nuestros clientes</h2>
-            <p style="text-align:center;margin:0 0 18px;opacity:.75">Reseñas reales recibidas por WhatsApp</p>
-            <img loading="lazy" src="resenas/resena-5.jpg" alt="Reseña real de cliente por WhatsApp" style="width:100%;border-radius:16px;margin:0 0 14px;display:block">
-            <img loading="lazy" src="resenas/resena-3.jpg" alt="Reseña real de cliente por WhatsApp" style="width:100%;border-radius:16px;margin:0 0 14px;display:block">
-            <img loading="lazy" src="resenas/resena-6.jpg" alt="Reseña real de cliente por WhatsApp" style="width:100%;border-radius:16px;margin:0 0 14px;display:block">
-            <img loading="lazy" src="resenas/resena-1.jpg" alt="Reseña real de cliente por WhatsApp" style="width:100%;border-radius:16px;margin:0 0 14px;display:block">
-            <img loading="lazy" src="resenas/resena-2.jpg" alt="Reseña real de cliente por WhatsApp" style="width:100%;border-radius:16px;margin:0 0 14px;display:block">
-            <img loading="lazy" src="resenas/resena-4.jpg" alt="Reseña real de cliente por WhatsApp" style="width:100%;border-radius:16px;margin:0 0 14px;display:block">
-        </div>
-        </section>
-
-    <!-- ══ CONTACT ══ -->
-    <section id="s-contact" class="section">
-
-        <div class="sec-label" style="padding-top:16px;"><b>Pide por Aquí</b></div>
-        <p style="padding:0 16px 16px; font-size:12px; color:var(--muted);">Escríbenos y te atendemos enseguida 🐷</p>
-
-        <div class="contact-wrap">
-            <a href="https://wa.me/18498473780?text=Hola!%20Quiero%20hacer%20un%20pedido%20🐷"
-               class="contact-card cc-wa" rel="noopener noreferrer">
-                <i class="fab fa-whatsapp c-icon"></i>
-                <div>
-                    <div class="c-label">Escríbenos y pedimos ya</div>
-                    <div class="c-val">WhatsApp</div>
-                </div>
-            </a>
-            <a href="https://instagram.com/elcompa_chicharronrd" target="_blank"
-               class="contact-card cc-ig" rel="noopener noreferrer">
-                <i class="fab fa-instagram c-icon"></i>
-                <div>
-                    <div class="c-label">Síguenos en Instagram</div>
-                    <div class="c-val">@elcompa_chicharronrd</div>
-                </div>
-            </a>
-        </div>
-<div style="padding:0 16px 24px;text-align:center;line-height:1.7"><p><strong>📍 Calle 4ta, El Bonito, San Isidro</strong></p><p>🕛 Domingos desde las 12:00 PM</p><p>📞 <a href="tel:+18498473780">849-847-3780</a></p><p><a href="https://www.google.com/maps?cid=10787695509168162863" target="_blank" rel="noopener">Cómo llegar en Google Maps</a></p></div>
-    </section>
-
+        <dl>
+          <dt>Horario</dt><dd>Domingos desde las 12:00 PM</dd>
+          <dt>Teléfono y WhatsApp</dt><dd><a href="tel:+18498473780">849-847-3780</a></dd>
+          <dt>Instagram</dt><dd><a href="https://www.instagram.com/elcompa_chicharronrd" target="_blank" rel="noopener">@elcompa_chicharronrd</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
 </main>
 
-
-<!-- FOOTER -->
 <footer>
-    <p class="brand">EL COMPA CHICHARRONES</p>
-    <small>Sabor Dominicano © 2026</small>
+  <strong>El Compa Chicharrones</strong>
+  Sabor dominicano en San Isidro © 2026
 </footer>
 
-
-
-<!-- Lightbox -->
-<div id="lightbox">
-    <button id="lightbox-close" onclick="closeLb()"><i class="fas fa-times"></i></button>
-    <img loading="lazy" id="lb-img" src="" alt="">
+<div class="barra">
+  <a class="btn wa" data-item="general" href="https://wa.me/18498473780?text=Hola%2C%20quiero%20hacer%20un%20pedido%20para%20el%20domingo."><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
+  <a class="btn naranja" href="https://www.google.com/maps?cid=10787695509168162863" target="_blank" rel="noopener">Cómo llegar</a>
 </div>
 
+<dialog id="visor" aria-label="Foto ampliada"><button type="button">Cerrar</button><img alt=""></dialog>
+
 <script>
-    // ── SPLASH ──
-    function hideSplash() {
-        document.getElementById('splash').classList.add('hide');
-    }
-    // Hide splash after animation
-    setTimeout(hideSplash, 600);
+  // La barra fija se esconde mientras se ve el botón de la portada
+  const barra = document.querySelector('.barra');
+  new IntersectionObserver(([e]) => barra.classList.toggle('fuera', e.isIntersecting))
+    .observe(document.getElementById('pedir-portada'));
 
-    // ── VIDEO FACADE ──
-    function playVid(el, id) {
-        el.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&playsinline=1&modestbranding=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="width:100%;height:100%;object-fit:cover;border:0;"></iframe>';
-    }
+  // Fotos ampliadas (sin JavaScript, el enlace abre la foto)
+  const visor = document.getElementById('visor');
+  document.querySelectorAll('.fotos a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const foto = visor.querySelector('img');
+    foto.src = a.href;
+    foto.alt = a.querySelector('img').alt;
+    visor.showModal();
+  }));
+  visor.addEventListener('click', e => { if (e.target.tagName !== 'IMG') visor.close(); });
 
-    // ── NAVIGATION ──
-    function goTo(id) {
-        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-
-        const sec = document.getElementById('s-' + id);
-        sec.classList.add('active');
-        document.querySelector(`.tab[data-sec="${id}"]`).classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-
-        if (id === 'menu') {
-            document.querySelectorAll('#s-menu video').forEach(v => { v.load(); v.play().catch(()=>{}); });
-        }
-
-        if (id === 'reviews') animateReviews();
-    }
-
-    // ── MENU FILTER ──
-    function filterMenu(pill, cat) {
-        document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('on'));
-        pill.classList.add('on');
-
-        const cards = document.querySelectorAll('#s-menu .feat-card, #s-menu .vid-card, #s-menu .side-item');
-
-        if (cat === 'all') {
-            cards.forEach(c => c.style.display = '');
-            document.querySelectorAll('#s-menu [data-group]').forEach(g => g.style.display = '');
-        } else {
-            cards.forEach(c => {
-                const cardCat = c.dataset.cat;
-                c.style.display = (cardCat === cat || (cat === 'principales' && cardCat === 'principales')) ? '' : 'none';
-            });
-            document.querySelectorAll('#s-menu [data-group]').forEach(g => { const any=[...g.querySelectorAll('.feat-card,.vid-card,.side-item')].some(c=>c.style.display!=='none'); g.style.display=any?'':'none'; });
-        }
-    }
-
-    // ── REVIEWS ANIMATION ──
-    function animateReviews() {
-        const cards = document.querySelectorAll('.review-card');
-        cards.forEach((c, i) => {
-            setTimeout(() => c.classList.add('visible'), i * 120);
-        });
-    }
-
-    // ── LIGHTBOX ──
-    function openLb(item) {
-        const src = item.querySelector('img').src;
-        document.getElementById('lb-img').src = src;
-        document.getElementById('lightbox').classList.add('open');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeLb() {
-        document.getElementById('lightbox').classList.remove('open');
-        document.body.style.overflow = '';
-    }
-
-    document.getElementById('lightbox').addEventListener('click', function(e) {
-        if (e.target === this) closeLb();
-    });
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') closeLb();
-    });
+  // Medir en Analytics qué botones traen pedidos
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const tipo = a.href.includes('wa.me') ? 'clic_whatsapp' : a.href.startsWith('tel:') ? 'clic_llamada' : a.href.includes('google.com/maps') ? 'clic_mapa' : '';
+    if (tipo) gtag('event', tipo, { producto: a.dataset.item || '' });
+  });
 </script>
-
-<div style="position:fixed;bottom:16px;left:16px;right:16px;display:flex;gap:10px;z-index:999"><a style="flex:1;text-align:center;background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:700;text-decoration:none" href="https://wa.me/18498473780?text=Hola!%20Quiero%20hacer%20un%20pedido">WhatsApp</a><a style="flex:1;text-align:center;background:#FF8C00;color:#fff;padding:14px;border-radius:12px;font-weight:700;text-decoration:none" href="https://www.google.com/maps?cid=10787695509168162863">Cómo llegar</a></div>
 </body>
 </html>
-
