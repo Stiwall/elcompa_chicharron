@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>El Compa Chicharrón — Pide por pasos</title>
+<meta name="description" content="Elige tu chicharrón, guarniciones y hora del domingo. Tu pedido llega completo por WhatsApp.">
+<link rel="canonical" href="https://stiwall.github.io/elcompa_chicharron/">
+<meta property="og:type" content="website"><meta property="og:title" content="El Compa Chicharrón — Pide por WhatsApp"><meta property="og:description" content="Chicharrón y costillitas los domingos en El Bonito, San Isidro. Pide por pasos y confirma por WhatsApp."><meta property="og:image" content="https://stiwall.github.io/elcompa_chicharron/portada.jpg"><meta property="og:url" content="https://stiwall.github.io/elcompa_chicharron/">
+<meta name="theme-color" content="#120b08"><link rel="icon" href="assets/logo-compa.jpg"><link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#120b08;color:#fff8f0}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100dvh;display:grid;grid-template-columns:minmax(320px,520px) 1fr}
+.hero{position:relative;min-height:100dvh;overflow:hidden;background:#000}.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;transform:scale(1.04)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(18,11,8,.18) 38%,#120b08 96%)}
+.hero-copy{position:absolute;z-index:2;left:28px;right:28px;bottom:34px}.logo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #ffb347;box-shadow:0 14px 40px #0009}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:#ffb347;font-weight:800;font-size:12px;margin:18px 0 8px}
+h1{font-size:clamp(42px,6vw,76px);line-height:.92;margin:0;text-transform:uppercase}h1 span{color:#ff7a1a}.hero p{font-size:18px;line-height:1.45;color:#ffe8d2;max-width:430px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{background:#ffffff1c;border:1px solid #ffffff38;backdrop-filter:blur(8px);padding:8px 11px;border-radius:999px;font-weight:700;font-size:13px}
+.panel{padding:28px clamp(18px,4vw,54px) 110px;background:radial-gradient(circle at 90% 0,#5a1d08 0,transparent 34%),#17100c}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.top strong{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#ffb347}
+.progress{height:8px;background:#ffffff1a;border-radius:99px;overflow:hidden;margin:16px 0 26px}.progress i{display:block;height:100%;width:25%;background:linear-gradient(90deg,#ff7a1a,#e62117);border-radius:99px;transition:.35s}
+.step{display:none;animation:in .35s ease}.step.active{display:block}@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(30px,4vw,48px);line-height:1;margin:0 0 10px}.sub{color:#d8c3b2;line-height:1.5;margin:0 0 22px}
+.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;flex:0 0 min(78vw,330px);background:#241812;border:2px solid #ffffff14;border-radius:26px;overflow:hidden;text-align:left;color:inherit;padding:0;transition:.2s}
+.card:hover{transform:translateY(-3px)}.card.selected{border-color:#ff7a1a;box-shadow:0 0 0 4px #ff7a1a33,0 20px 45px #0007}
+.card img{width:100%;height:230px;object-fit:cover;display:block}.card-body{padding:18px}.card h3{margin:0 0 6px;font-size:23px}.card p{margin:0;color:#d8c3b2;line-height:1.4;min-height:44px}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.price b{font-size:25px;color:#ffb347}.check{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffffff18;font-weight:900}.selected .check{background:#25d366;color:#062b15}
+.qty{display:flex;align-items:center;justify-content:space-between;background:#241812;border:1px solid #ffffff1a;border-radius:20px;padding:14px 16px;margin-top:8px}
+.qty button,.side button{width:44px;height:44px;border-radius:50%;border:0;background:#ff7a1a;color:#fff;font-size:24px;font-weight:900}.qty output{font-size:22px;font-weight:900;min-width:92px;text-align:center}
+.sides{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.side{background:#241812;border:1px solid #ffffff14;border-radius:22px;overflow:hidden}.side img{width:100%;height:130px;object-fit:cover}
+.side-body{padding:14px}.side h3{margin:0}.side p{color:#ffb347;font-weight:800}.counter{display:flex;align-items:center;justify-content:space-between}.counter button{width:38px;height:38px}.counter output{font-weight:900;font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:800;margin:0 0 7px}input,select,textarea{width:100%;border:1px solid #ffffff26;background:#241812;color:#fff;border-radius:16px;padding:15px;outline:none}input:focus,select:focus,textarea:focus{border-color:#ff7a1a;box-shadow:0 0 0 3px #ff7a1a33}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.choice button{padding:18px;border-radius:18px;border:2px solid #ffffff1f;background:#241812;color:#fff;font-weight:900}.choice button.selected{border-color:#25d366;background:#12351f}
+.summary{background:#fff8f0;color:#21130c;border-radius:24px;padding:20px}.summary div{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px dashed #d8c3b2}.summary .total{font-size:24px;font-weight:950;border:0;color:#c81e12}
+.note{font-size:13px;color:#bfae9f;line-height:1.45}.error{color:#ff9b8a;font-weight:800;min-height:22px}
+.footer{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:14px clamp(16px,4vw,54px);background:linear-gradient(180deg,transparent,#120b08 28%);display:flex;gap:12px;align-items:center}
+.totalbar{flex:1;background:#241812ee;border:1px solid #ffffff22;border-radius:18px;padding:12px 16px}.totalbar small{display:block;color:#d8c3b2}.totalbar b{font-size:22px;color:#ffb347}
+.nav{border:0;border-radius:18px;padding:17px 22px;font-weight:950;background:#ff7a1a;color:#fff;box-shadow:0 12px 30px #e6211744}.nav.back{background:#ffffff18;box-shadow:none}.nav.whatsapp{background:#25d366;color:#052b14}.nav:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:860px){.app{display:block}.hero{min-height:46dvh}.hero-copy{left:20px;right:20px;bottom:22px}.logo{width:72px;height:72px}.panel{padding-top:22px}.footer{padding-bottom:max(14px,env(safe-area-inset-bottom))}.nav{padding:16px 18px}}
+@media(max-width:520px){.sides,.grid{grid-template-columns:1fr}.card img{height:210px}.totalbar b{font-size:19px}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="hero" aria-label="El Compa Chicharrón">
+<img class="bg" src="portada.jpg" alt="Chicharrón crujiente de El Compa">
+<div class="hero-copy">
+<img class="logo" src="assets/logo-compa.jpg" alt="Logo de El Compa Chicharrón">
+<div class="eyebrow">El Bonito · San Isidro</div>
+<h1>Pide tu <span>chicharrón</span></h1>
+<p>Elige deslizando, añade tus guarniciones y confirma. Tu pedido llega completo, con el total, a nuestro WhatsApp.</p>
+<div class="badges"><span class="badge">Domingos desde 12:00 PM</span><span class="badge">Calle 4ta, El Bonito</span></div>
+</div>
+</section>
+
+<section class="panel">
+<div class="top"><strong>Pedido por pasos</strong><span id="stepLabel">Paso 1 de 4</span></div>
+<div class="progress"><i id="bar"></i></div>
+
+<div class="step active" data-step="1">
+<h2>¿Qué vas a pedir?</h2><p class="sub">Desliza y toca una opción, como elegir una canción.</p>
+<div class="cards" id="products"></div>
+<div class="qty"><span><b>Cantidad</b><br><small id="unitLabel">libras</small></span><button type="button" id="minus" aria-label="Quitar">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="Añadir">+</button></div>
+</div>
+
+<div class="step" data-step="2">
+<h2>Añade guarniciones</h2><p class="sub">RD$100 cada una. Toca + para sumar.</p>
+<div class="sides" id="sides"></div>
+</div>
+
+<div class="step" data-step="3">
+<h2>Domingo, ¿a qué hora?</h2><p class="sub">Abrimos desde las 12:00 PM. Elige recoger o delivery.</p>
+<div class="grid">
+<div><label for="time">Hora deseada</label><select id="time"><option value="">Elige una hora</option><option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option><option>1:30 PM</option><option>2:00 PM</option><option>2:30 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option></select></div>
+<div><label for="name">Tu nombre</label><input id="name" autocomplete="name" placeholder="Nombre"></div>
+<div><label for="phone">Tu WhatsApp</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="809-000-0000"></div>
+<div><label for="address">Dirección si es delivery</label><input id="address" autocomplete="street-address" placeholder="Calle, casa, referencia"></div>
+</div>
+<div class="choice"><button type="button" data-mode="Recoger" class="selected">🏠 Recoger</button><button type="button" data-mode="Delivery">🛵 Delivery</button></div>
+<label for="note">Nota</label><textarea id="note" rows="3" placeholder="Ej.: bien tostado, sin picante…"></textarea>
+<p class="error" id="error"></p>
+</div>
+
+<div class="step" data-step="4">
+<h2>Confirma tu pedido</h2><p class="sub">Al tocar el botón se abre WhatsApp con este pedido ya escrito. Solo tienes que enviarlo.</p>
+<div class="summary" id="summary"></div>
+<p class="note">Los combos indican delivery incluido según el menú actual. Para otros pedidos, el costo y la zona de delivery se confirman por WhatsApp.</p>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="totalbar"><small>Total estimado</small><b id="total">RD$600</b></div>
+<button class="nav back" id="back" hidden>← Atrás</button>
+<button class="nav" id="next">Continuar →</button>
+</footer>
+
+<script>
+const products=[
+{id:'chicharron',name:'Chicharrón de cerdo',desc:'Crujiente, jugoso y hecho al momento.',price:600,unit:'lb',img:'chicharron.jpg'},
+{id:'costillitas',name:'Costillitas de cerdo',desc:'Doradas y con el sazón de la casa.',price:600,unit:'lb',img:'costillitas.jpg'},
+{id:'combo1',name:'Combo 1',desc:'6–8 personas · Delivery incluido · Guarnición a elegir.',price:2800,unit:'combo',img:'portada.jpg'},
+{id:'combo2',name:'Combo 2',desc:'10–12 personas · Delivery incluido · Guarnición a elegir.',price:4000,unit:'combo',img:'IMG20260222WA0018.jpg'},
+{id:'combo3',name:'Combo 3',desc:'15–17 personas · Delivery incluido · Guarnición a elegir.',price:5200,unit:'combo',img:'IMG20260222WA0019.jpg'},
+{id:'pancetas',name:'Pancetas con moro',desc:'Pancetas rellenas con moro dominicano.',price:280,unit:'orden',img:'pancetas_rellenas.jpg'},
+{id:'arroz',name:'Arroz con beicón',desc:'Desde RD$280. Confirma el tamaño por WhatsApp.',price:280,unit:'orden',img:'arroz_beicon_new.jpg'}];
+const sides=[['Tostones','IMG20260222WA0021.jpg'],['Yuca con cebollita','chicharron_cerdo2.jpeg'],['Guineitos hervidos','pierna_cerdo.jpg'],['Batata frita','IMG20260222WA0019.jpg']];
+let selected=products[0],qty=1,step=1,mode='Recoger';const sideQty={};
+const money=n=>'RD$'+n.toLocaleString('es-DO');
+const $=s=>document.querySelector(s);
+function renderProducts(){$('#products').innerHTML=products.map(p=>`<button type="button" class="card ${p.id===selected.id?'selected':''}" data-id="${p.id}"><img src="${p.img}" alt="${p.name}"><span class="card-body" style="display:block"><h3>${p.name}</h3><p>${p.desc}</p><span class="price"><b>${money(p.price)} <small>/ ${p.unit}</small></b><span class="check">${p.id===selected.id?'✓':'+'}</span></span></span></button>`).join('');
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{selected=products.find(p=>p.id===c.dataset.id);qty=1;update()});}
+function renderSides(){$('#sides').innerHTML=sides.map(([name,img],i)=>`<article class="side"><img src="${img}" alt="${name}"><div class="side-body"><h3>${name}</h3><p>RD$100</p><div class="counter"><button type="button" data-side="${i}" data-d="-1">−</button><output>${sideQty[name]||0}</output><button type="button" data-side="${i}" data-d="1">+</button></div></div></article>`).join('');
+document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{const name=sides[+b.dataset.side][0];sideQty[name]=Math.max(0,(sideQty[name]||0)+ +b.dataset.d);update()});}
+function total(){return selected.price*qty+Object.values(sideQty).reduce((a,b)=>a+b,0)*100}
+function lines(){const a=[`${qty} × ${selected.name} (${money(selected.price)}/${selected.unit}) — ${money(selected.price*qty)}`];for(const [n,q] of Object.entries(sideQty))if(q)a.push(`${q} × ${n} — ${money(q*100)}`);return a}
+function update(){renderProducts();renderSides();$('#qty').textContent=qty;$('#unitLabel').textContent=selected.unit==='lb'?'libras':selected.unit+'(s)';$('#total').textContent=money(total());
+document.querySelectorAll('.step').forEach(s=>s.classList.toggle('active',+s.dataset.step===step));$('#bar').style.width=(step*25)+'%';$('#stepLabel').textContent=`Paso ${step} de 4`;$('#back').hidden=step===1;
+const next=$('#next');next.textContent=step===4?'Enviar por WhatsApp':'Continuar →';next.className='nav'+(step===4?' whatsapp':'');
+$('#summary').innerHTML=lines().map(l=>`<div><span>${l.split(' — ')[0]}</span><b>${l.split(' — ')[1]}</b></div>`).join('')+`<div><span>Domingo · ${$('#time').value||'hora por elegir'} · ${mode}</span><b></b></div><div class="total"><span>Total estimado</span><span>${money(total())}</span></div>`;}
+$('#plus').onclick=()=>{qty=Math.min(50,qty+1);update()};$('#minus').onclick=()=>{qty=Math.max(1,qty-1);update()};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('selected',x===b));update()});
+$('#back').onclick=()=>{step=Math.max(1,step-1);update();document.querySelector('.panel').scrollIntoView({behavior:'smooth'})};
+$('#next').onclick=()=>{if(step===3){const missing=[];if(!$('#time').value)missing.push('la hora');if(!$('#name').value.trim())missing.push('tu nombre');if(!$('#phone').value.trim())missing.push('tu WhatsApp');if(mode==='Delivery'&&!$('#address').value.trim())missing.push('la dirección');if(missing.length){$('#error').textContent='Falta: '+missing.join(', ')+'.';return}$('#error').textContent=''}
+if(step<4){step++;update();document.querySelector('.panel').scrollIntoView({behavior:'smooth'});return}
+const msg=['Hola El Compa 🐷 Quiero hacer este pedido:','',...lines().map(l=>'• '+l),'',`Total estimado: ${money(total())}`,`Día: Domingo`,`Hora: ${$('#time').value}`,`Entrega: ${mode}`,mode==='Delivery'?`Dirección: ${$('#address').value.trim()}`:'',`Nombre: ${$('#name').value.trim()}`,`Mi WhatsApp: ${$('#phone').value.trim()}`,$('#note').value.trim()?`Nota: ${$('#note').value.trim()}`:''].filter(Boolean).join('\n');
+location.href='https://wa.me/18498473780?text='+encodeURIComponent(msg)};
+['time','name','phone','address','note'].forEach(id=>document.getElementById(id).addEventListener('input',update));update();
+</script>
+</body>
+</html>
